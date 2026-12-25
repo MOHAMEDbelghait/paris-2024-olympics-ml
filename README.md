@@ -16,13 +16,20 @@ interactive **Gradio dashboard** with **Weights & Biases** experiment tracking.
 
 ## Dataset
 
-**Paris 2024 Olympic Summer Games** dataset (Kaggle). Athletes, coaches,
-teams, events, venues, schedules, results and medals — 11,113 athlete
-profiles, 329 events, 2,315 athlete-level medallist records, 92 medal-winning
-NOCs (1,043 official medal awards).
+**Paris 2024 Olympic Summer Games** dataset (Kaggle) by **piterfm**:
+<https://www.kaggle.com/datasets/piterfm/paris-2024-olympic-summer-games>
+— licensed **CC BY-NC-SA 4.0** (verified via Kaggle API).
+
+Athletes, coaches, teams, events, venues, schedules, results and medals —
+11,113 athlete profiles, 329 events, 2,315 athlete-level medallist records,
+92 medal-winning NOCs (1,043 official medal awards).
 
 Download the CSVs into `data/raw/` (see *Data files* below). Raw data is
-**not committed** to git.
+**not committed** to git. Processed parquet tables in `data/processed/` are
+committed as CC BY-NC-SA 4.0 derivatives — see
+[`DATA_SOURCES_AND_LICENSES.md`](DATA_SOURCES_AND_LICENSES.md) for the full
+attribution and licensing breakdown (Kaggle data, IOC/ODF reference
+documents, OpenStreetMap/Wikidata venue coordinates).
 
 ## Project layout
 
@@ -138,6 +145,19 @@ Jupyter (nbformat/nbconvert) · W&B · country_converter · lxml
 **Pending.** A Hugging Face Spaces deployment is planned; see
 `reports/task_13_1_repository_readiness_audit.md` for the readiness audit
 and recommended Space configuration. The app is not yet publicly deployed.
+
+## Licensing & attribution
+
+This repository mixes original work with third-party data under different
+licenses — see [`DATA_SOURCES_AND_LICENSES.md`](DATA_SOURCES_AND_LICENSES.md)
+for the complete breakdown:
+
+- **Kaggle dataset** (piterfm): **CC BY-NC-SA 4.0** — non-commercial use,
+  share-alike; `data/processed/` derivatives carry the same license.
+- **IOC Olympic Data Feed** reference pages: IOC copyright, ODF license —
+  copies in `data/external/` carry attribution notices.
+- **Venue coordinates**: © OpenStreetMap contributors (ODbL) + Wikipedia/
+  Wikidata attribution — also shown inside the dashboard map tab.
 
 ## Repository notes
 

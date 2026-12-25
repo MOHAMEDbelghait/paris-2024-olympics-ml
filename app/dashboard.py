@@ -687,7 +687,10 @@ def build_dashboard():
                             "The preliminary schedule table is kept separate and is "
                             "not shown here. Country/NOC and medal-type global "
                             "filters do not apply (sessions have no nation/medal "
-                            "attribution); the global **Sport** filter does apply.")
+                            "attribution); the global **Sport** filter does apply. "
+                            "Venue coordinates: © OpenStreetMap contributors "
+                            "(ODbL) via Nominatim; some venues from Wikipedia/"
+                            "Wikidata (CC BY-SA) — see `DATA_SOURCES_AND_LICENSES.md`.")
                 with gr.Row():
                     date_from = gr.DateTime(value="2024-07-24", include_time=False,
                                             type="string", label="From", scale=1)
