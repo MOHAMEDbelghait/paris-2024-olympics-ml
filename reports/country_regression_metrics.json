@@ -1,0 +1,20 @@
+{
+  "MAE":{
+    "Dummy (mean)":8.485,
+    "Linear Regression":4.722,
+    "Random Forest":3.835,
+    "RF (log1p target)":3.218
+  },
+  "RMSE":{
+    "Dummy (mean)":16.68,
+    "Linear Regression":8.947,
+    "Random Forest":9.002,
+    "RF (log1p target)":7.645
+  },
+  "R2":{
+    "Dummy (mean)":-0.057,
+    "Linear Regression":0.696,
+    "Random Forest":0.692,
+    "RF (log1p target)":0.778
+  }
+}

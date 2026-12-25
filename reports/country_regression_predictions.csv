@@ -1,0 +1,169 @@
+country_code,model,actual_Total,predicted_Total
+BAN,Dummy (mean),0,4.27
+ARU,Dummy (mean),0,4.27
+VIE,Dummy (mean),0,4.27
+HKG,Dummy (mean),4,4.27
+GAM,Dummy (mean),0,4.27
+JPN,Dummy (mean),45,4.27
+SYR,Dummy (mean),0,4.27
+SGP,Dummy (mean),1,4.27
+PHI,Dummy (mean),4,4.27
+THA,Dummy (mean),6,4.27
+KIR,Dummy (mean),0,4.27
+SLE,Dummy (mean),0,4.27
+FRA,Dummy (mean),64,4.27
+SUR,Dummy (mean),0,4.27
+GER,Dummy (mean),33,4.27
+ITA,Dummy (mean),40,4.27
+BEL,Dummy (mean),10,4.27
+PRK,Dummy (mean),6,4.27
+NEP,Dummy (mean),0,4.27
+SLO,Dummy (mean),3,4.27
+ESP,Dummy (mean),18,4.27
+PER,Dummy (mean),1,4.27
+KGZ,Dummy (mean),6,4.27
+BUR,Dummy (mean),0,4.27
+BOT,Dummy (mean),2,4.27
+BAR,Dummy (mean),0,4.27
+SUD,Dummy (mean),0,4.27
+TJK,Dummy (mean),3,4.27
+TUV,Dummy (mean),0,4.27
+UKR,Dummy (mean),12,4.27
+GAB,Dummy (mean),0,4.27
+MEX,Dummy (mean),5,4.27
+SOL,Dummy (mean),0,4.27
+PUR,Dummy (mean),2,4.27
+LIE,Dummy (mean),0,4.27
+GBR,Dummy (mean),65,4.27
+LES,Dummy (mean),0,4.27
+ECU,Dummy (mean),5,4.27
+CPV,Dummy (mean),1,4.27
+POR,Dummy (mean),4,4.27
+MAS,Dummy (mean),2,4.27
+FSM,Dummy (mean),0,4.27
+BAN,Linear Regression,0,0.4
+ARU,Linear Regression,0,0.1
+VIE,Linear Regression,0,-2.77
+HKG,Linear Regression,4,-0.04
+GAM,Linear Regression,0,0.18
+JPN,Linear Regression,45,53.61
+SYR,Linear Regression,0,-0.48
+SGP,Linear Regression,1,-0.94
+PHI,Linear Regression,4,0.57
+THA,Linear Regression,6,0.62
+KIR,Linear Regression,0,0.51
+SLE,Linear Regression,0,-0.77
+FRA,Linear Regression,64,84.81
+SUR,Linear Regression,0,0.41
+GER,Linear Regression,33,62.52
+ITA,Linear Regression,40,54.31
+BEL,Linear Regression,10,20.22
+PRK,Linear Regression,6,-0.57
+NEP,Linear Regression,0,-1.61
+SLO,Linear Regression,3,8.7
+ESP,Linear Regression,18,52.61
+PER,Linear Regression,1,0.04
+KGZ,Linear Regression,6,1.44
+BUR,Linear Regression,0,-0.24
+BOT,Linear Regression,2,3.0
+BAR,Linear Regression,0,-0.18
+SUD,Linear Regression,0,0.8
+TJK,Linear Regression,3,0.47
+TUV,Linear Regression,0,0.87
+UKR,Linear Regression,12,13.78
+GAB,Linear Regression,0,-0.84
+MEX,Linear Regression,5,6.16
+SOL,Linear Regression,0,-1.63
+PUR,Linear Regression,2,2.43
+LIE,Linear Regression,0,2.61
+GBR,Linear Regression,65,49.13
+LES,Linear Regression,0,-0.32
+ECU,Linear Regression,5,0.52
+CPV,Linear Regression,1,-0.64
+POR,Linear Regression,4,4.58
+MAS,Linear Regression,2,-0.61
+FSM,Linear Regression,0,0.85
+BAN,Random Forest,0,0.09
+ARU,Random Forest,0,0.34
+VIE,Random Forest,0,1.7
+HKG,Random Forest,4,1.72
+GAM,Random Forest,0,0.1
+JPN,Random Forest,45,43.75
+SYR,Random Forest,0,0.33
+SGP,Random Forest,1,2.42
+PHI,Random Forest,4,2.08
+THA,Random Forest,6,3.72
+KIR,Random Forest,0,0.03
+SLE,Random Forest,0,0.11
+FRA,Random Forest,64,97.52
+SUR,Random Forest,0,0.14
+GER,Random Forest,33,54.65
+ITA,Random Forest,40,45.04
+BEL,Random Forest,10,13.34
+PRK,Random Forest,6,2.43
+NEP,Random Forest,0,0.01
+SLO,Random Forest,3,8.16
+ESP,Random Forest,18,37.63
+PER,Random Forest,1,1.64
+KGZ,Random Forest,6,2.04
+BUR,Random Forest,0,0.06
+BOT,Random Forest,2,0.66
+BAR,Random Forest,0,0.0
+SUD,Random Forest,0,0.34
+TJK,Random Forest,3,1.8
+TUV,Random Forest,0,0.02
+UKR,Random Forest,12,11.6
+GAB,Random Forest,0,0.01
+MEX,Random Forest,5,6.16
+SOL,Random Forest,0,0.2
+PUR,Random Forest,2,4.66
+LIE,Random Forest,0,0.12
+GBR,Random Forest,65,29.38
+LES,Random Forest,0,0.02
+ECU,Random Forest,5,1.32
+CPV,Random Forest,1,0.04
+POR,Random Forest,4,8.15
+MAS,Random Forest,2,2.64
+FSM,Random Forest,0,0.01
+BAN,RF (log1p target),0,0.03
+ARU,RF (log1p target),0,0.17
+VIE,RF (log1p target),0,1.33
+HKG,RF (log1p target),4,1.45
+GAM,RF (log1p target),0,0.04
+JPN,RF (log1p target),45,31.22
+SYR,RF (log1p target),0,0.27
+SGP,RF (log1p target),1,1.43
+PHI,RF (log1p target),4,1.38
+THA,RF (log1p target),6,2.53
+KIR,RF (log1p target),0,0.02
+SLE,RF (log1p target),0,0.07
+FRA,RF (log1p target),64,81.63
+SUR,RF (log1p target),0,0.09
+GER,RF (log1p target),33,38.88
+ITA,RF (log1p target),40,33.28
+BEL,RF (log1p target),10,10.04
+PRK,RF (log1p target),6,1.57
+NEP,RF (log1p target),0,0.01
+SLO,RF (log1p target),3,7.91
+ESP,RF (log1p target),18,26.15
+PER,RF (log1p target),1,1.15
+KGZ,RF (log1p target),6,1.7
+BUR,RF (log1p target),0,0.07
+BOT,RF (log1p target),2,0.46
+BAR,RF (log1p target),0,0.0
+SUD,RF (log1p target),0,0.3
+TJK,RF (log1p target),3,1.34
+TUV,RF (log1p target),0,0.01
+UKR,RF (log1p target),12,10.38
+GAB,RF (log1p target),0,0.02
+MEX,RF (log1p target),5,5.57
+SOL,RF (log1p target),0,0.15
+PUR,RF (log1p target),2,4.26
+LIE,RF (log1p target),0,0.09
+GBR,RF (log1p target),65,24.1
+LES,RF (log1p target),0,0.01
+ECU,RF (log1p target),5,0.48
+CPV,RF (log1p target),1,0.02
+POR,RF (log1p target),4,7.26
+MAS,RF (log1p target),2,2.08
+FSM,RF (log1p target),0,0.0

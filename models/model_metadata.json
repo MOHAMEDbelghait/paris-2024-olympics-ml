@@ -1,0 +1,105 @@
+{
+  "created_at": "2026-12-23T09:50:17.186024+00:00",
+  "project": "Paris 2024 Olympic Athlete Medal Prediction",
+  "target": {
+    "name": "won_medal",
+    "definition": "1 if athlete appears anywhere in medallists.csv (Option A, includes team-event squad members); 0 otherwise",
+    "positives": 2054,
+    "negatives": 9059,
+    "positive_rate": 0.1848
+  },
+  "split": {
+    "method": "stratified random 80/20",
+    "random_state": 42,
+    "train_n": 8890,
+    "test_n": 2223
+  },
+  "models": {
+    "model_a_known_country": {
+      "file": "random_forest_known_country.joblib",
+      "algorithm": "RandomForestClassifier",
+      "feature_names": [
+        "age_years",
+        "height",
+        "gender",
+        "country_code",
+        "primary_discipline",
+        "function",
+        "height_missing",
+        "age_outlier",
+        "n_events",
+        "n_events_missing"
+      ],
+      "hyperparameters": {
+        "n_estimators": 200,
+        "class_weight": "balanced_subsample",
+        "random_state": 42,
+        "n_jobs": -1
+      },
+      "recommended_threshold": 0.4,
+      "oof_f1_at_threshold": 0.6895,
+      "test_metrics": {
+        "accuracy": 0.8907,
+        "precision": 0.74,
+        "recall": 0.6302,
+        "f1": 0.6807,
+        "roc_auc": 0.8794,
+        "pr_auc": 0.7464
+      },
+      "intended_use_case": "Profiling athletes from NOCs seen during training (known-country predictions)"
+    },
+    "model_b_unseen_country": {
+      "file": "logistic_regression_unseen_country.joblib",
+      "algorithm": "LogisticRegression",
+      "feature_names": [
+        "age_years",
+        "height",
+        "gender",
+        "primary_discipline",
+        "function",
+        "height_missing",
+        "age_outlier",
+        "n_events",
+        "n_events_missing"
+      ],
+      "hyperparameters": {
+        "max_iter": 1000,
+        "class_weight": "balanced",
+        "random_state": 42
+      },
+      "recommended_threshold": 0.5,
+      "oof_f1_at_threshold": 0.3795,
+      "test_metrics": {
+        "accuracy": 0.6019,
+        "precision": 0.2793,
+        "recall": 0.7299,
+        "f1": 0.404,
+        "roc_auc": 0.677,
+        "pr_auc": 0.3085
+      },
+      "intended_use_case": "More robust predictions when the athlete's NOC was absent from training (unseen-country generalization within Paris 2024)",
+      "threshold_note": "Threshold 0.50 verified in notebook 06: Task 8's 0.55 applied to LogisticRegression WITH country_code; this model excludes country_code, so its own OOF-F1 optimum is 0.50."
+    }
+  },
+  "groupkfold_context": {
+    "ModelA_RF_known_country": {
+      "pr_auc_mean": 0.212,
+      "pr_auc_std": 0.027,
+      "f1_mean": 0.011,
+      "f1_std": 0.008
+    },
+    "ModelB_LogReg_unseen_country": {
+      "pr_auc_mean": 0.246,
+      "pr_auc_std": 0.032,
+      "f1_mean": 0.342,
+      "f1_std": 0.039
+    }
+  },
+  "limitations": [
+    "Single Games edition (Paris 2024) \u2014 no evidence about future Olympics.",
+    "Model A memorizes NOCs seen in training; Model B generalizes better to unseen NOCs but with lower overall accuracy.",
+    "18.5% positive class \u2014 PR-AUC/F1 are the meaningful metrics, not accuracy.",
+    "Weight excluded (~97% missing); height imputed with train median inside pipeline.",
+    "47 team-event squad-member rows counted as medalists (Option A label)."
+  ]
+}

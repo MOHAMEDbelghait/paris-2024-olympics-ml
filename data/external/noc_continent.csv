@@ -1,0 +1,225 @@
+noc_code,country_code,country_name,continent_code,continent_name,participation
+AFG,AFG,Afghanistan,ASI,Asia,P
+AHO,AHO,Netherlands Antilles,AME,Americas,H
+AIN,RUS,AIN,EUR,Europe,P
+ALB,ALB,Albania,EUR,Europe,P
+ALG,ALG,Algeria,AFR,Africa,P
+AND,AND,Andorra,EUR,Europe,P
+ANG,ANG,Angola,AFR,Africa,P
+ANT,ANT,Antigua and Barbuda,AME,Americas,P
+ARG,ARG,Argentina,AME,Americas,P
+ARM,ARM,Armenia,EUR,Europe,P
+ARU,ARU,Aruba,AME,Americas,P
+ASA,ASA,American Samoa,OCE,Oceania,P
+AUS,AUS,Australia,OCE,Oceania,P
+AUT,AUT,Austria,EUR,Europe,P
+AZE,AZE,Azerbaijan,EUR,Europe,P
+BAH,BAH,Bahamas,AME,Americas,P
+BAN,BAN,Bangladesh,ASI,Asia,P
+BAR,BAR,Barbados,AME,Americas,P
+BDI,BDI,Burundi,AFR,Africa,P
+BEL,BEL,Belgium,EUR,Europe,P
+BEN,BEN,Benin,AFR,Africa,P
+BER,BER,Bermuda,AME,Americas,P
+BHU,BHU,Bhutan,ASI,Asia,P
+BIH,BIH,Bosnia and Herzegovina,EUR,Europe,P
+BIZ,BIZ,Belize,AME,Americas,P
+BLR,BLR,Belarus,EUR,Europe,NP
+BOC,BLR,BOC,EUR,Europe,H
+BOL,BOL,Bolivia,AME,Americas,P
+BOT,BOT,Botswana,AFR,Africa,P
+BRA,BRA,Brazil,AME,Americas,P
+BRN,BRN,Bahrain,ASI,Asia,P
+BRU,BRU,Brunei Darussalam,ASI,Asia,P
+BUL,BUL,Bulgaria,EUR,Europe,P
+BUR,BUR,Burkina Faso,AFR,Africa,P
+CAF,CAF,Central African Republic,AFR,Africa,P
+CAM,CAM,Cambodia,ASI,Asia,P
+CAN,CAN,Canada,AME,Americas,P
+CAY,CAY,Cayman Islands,AME,Americas,P
+CGO,CGO,Congo,AFR,Africa,P
+CHA,CHA,Chad,AFR,Africa,P
+CHI,CHI,Chile,AME,Americas,P
+CHN,CHN,People's Republic of China,ASI,Asia,P
+CIS,CIS,Commonwealth of Independent States,EUR,Europe,H
+CIV,CIV,Côte d'Ivoire,AFR,Africa,P
+CMR,CMR,Cameroon,AFR,Africa,P
+COD,COD,Democratic Republic of the Congo,AFR,Africa,P
+COK,COK,Cook Islands,OCE,Oceania,P
+COL,COL,Colombia,AME,Americas,P
+COM,COM,Comoros,AFR,Africa,P
+COR,COR,Korea,ASI,Asia,H
+CPV,CPV,Cabo Verde,AFR,Africa,P
+CRC,CRC,Costa Rica,AME,Americas,P
+CRO,CRO,Croatia,EUR,Europe,P
+CUB,CUB,Cuba,AME,Americas,P
+CYP,CYP,Cyprus,EUR,Europe,P
+CZE,CZE,Czechia,EUR,Europe,P
+DEN,DEN,Denmark,EUR,Europe,P
+DJI,DJI,Djibouti,AFR,Africa,P
+DMA,DMA,Dominica,AME,Americas,P
+DOM,DOM,Dominican Republic,AME,Americas,P
+ECU,ECU,Ecuador,AME,Americas,P
+EGY,EGY,Egypt,AFR,Africa,P
+EOR,XXB,Refugee Olympic Team,EUR,Europe,P
+ERI,ERI,Eritrea,AFR,Africa,P
+ESA,ESA,El Salvador,AME,Americas,P
+ESP,ESP,Spain,EUR,Europe,P
+EST,EST,Estonia,EUR,Europe,P
+ETH,ETH,Ethiopia,AFR,Africa,P
+EUN,EUN,Unified Team,EUR,Europe,H
+FIJ,FIJ,Fiji,OCE,Oceania,P
+FIN,FIN,Finland,EUR,Europe,P
+FRA,FRA,France,EUR,Europe,P
+FRG,FRG,Federal Republic of Germany,EUR,Europe,H
+FSM,FSM,Federated States of Micronesia,OCE,Oceania,P
+GAB,GAB,Gabon,AFR,Africa,P
+GAM,GAM,Gambia,AFR,Africa,P
+GBR,GBR,Great Britain,EUR,Europe,P
+GBS,GBS,Guinea-Bissau,AFR,Africa,P
+GDR,GDR,German Democratic Republic,EUR,Europe,H
+GEO,GEO,Georgia,EUR,Europe,P
+GEQ,GEQ,Equatorial Guinea,AFR,Africa,P
+GER,GER,Germany,EUR,Europe,P
+GHA,GHA,Ghana,AFR,Africa,P
+GRE,GRE,Greece,EUR,Europe,P
+GRN,GRN,Grenada,AME,Americas,P
+GUA,GUA,Guatemala,AME,Americas,P
+GUI,GUI,Guinea,AFR,Africa,P
+GUM,GUM,Guam,OCE,Oceania,P
+GUY,GUY,Guyana,AME,Americas,P
+HAI,HAI,Haiti,AME,Americas,P
+HKG,HKG,"Hong Kong, China",ASI,Asia,P
+HON,HON,Honduras,AME,Americas,P
+HUN,HUN,Hungary,EUR,Europe,P
+INA,INA,Indonesia,ASI,Asia,P
+IND,IND,India,ASI,Asia,P
+IOA,IOA,Independent Olympic Athletes,EUR,Europe,NP
+IOP,IOP,Independent Olympic Participants,EUR,Europe,H
+IRI,IRI,Islamic Republic of Iran,ASI,Asia,P
+IRL,IRL,Ireland,EUR,Europe,P
+IRQ,IRQ,Iraq,ASI,Asia,P
+ISL,ISL,Iceland,EUR,Europe,P
+ISR,ISR,Israel,EUR,Europe,P
+ISV,ISV,"Virgin Islands, US",AME,Americas,P
+ITA,ITA,Italy,EUR,Europe,P
+IVB,IVB,"Virgin Islands, British",AME,Americas,P
+JAM,JAM,Jamaica,AME,Americas,P
+JOR,JOR,Jordan,ASI,Asia,P
+JPN,JPN,Japan,ASI,Asia,P
+KAZ,KAZ,Kazakhstan,ASI,Asia,P
+KEN,KEN,Kenya,AFR,Africa,P
+KGZ,KGZ,Kyrgyzstan,ASI,Asia,P
+KIR,KIR,Kiribati,OCE,Oceania,P
+KOR,KOR,Republic of Korea,ASI,Asia,P
+KOS,KOS,Kosovo,EUR,Europe,P
+KSA,KSA,Saudi Arabia,ASI,Asia,P
+KUW,KUW,Kuwait,ASI,Asia,P
+LAO,LAO,Lao People's Democratic Republic,ASI,Asia,P
+LAT,LAT,Latvia,EUR,Europe,P
+LBA,LBA,Libya,AFR,Africa,P
+LBN,LBN,Lebanon,ASI,Asia,P
+LBR,LBR,Liberia,AFR,Africa,P
+LCA,LCA,Saint Lucia,AME,Americas,P
+LES,LES,Lesotho,AFR,Africa,P
+LIE,LIE,Liechtenstein,EUR,Europe,P
+LTU,LTU,Lithuania,EUR,Europe,P
+LUX,LUX,Luxembourg,EUR,Europe,P
+MAD,MAD,Madagascar,AFR,Africa,P
+MAR,MAR,Morocco,AFR,Africa,P
+MAS,MAS,Malaysia,ASI,Asia,P
+MAW,MAW,Malawi,AFR,Africa,P
+MDA,MDA,Republic of Moldova,EUR,Europe,P
+MDV,MDV,Maldives,ASI,Asia,P
+MEX,MEX,Mexico,AME,Americas,P
+MGL,MGL,Mongolia,ASI,Asia,P
+MHL,MHL,Marshall Islands,OCE,Oceania,P
+MKD,MKD,North Macedonia,EUR,Europe,P
+MLI,MLI,Mali,AFR,Africa,P
+MLT,MLT,Malta,EUR,Europe,P
+MNE,MNE,Montenegro,EUR,Europe,P
+MON,MON,Monaco,EUR,Europe,P
+MOZ,MOZ,Mozambique,AFR,Africa,P
+MRI,MRI,Mauritius,AFR,Africa,P
+MTN,MTN,Mauritania,AFR,Africa,P
+MYA,MYA,Myanmar,ASI,Asia,P
+NAM,NAM,Namibia,AFR,Africa,P
+NCA,NCA,Nicaragua,AME,Americas,P
+NED,NED,Netherlands,EUR,Europe,P
+NEP,NEP,Nepal,ASI,Asia,P
+NGR,NGR,Nigeria,AFR,Africa,P
+NIG,NIG,Niger,AFR,Africa,P
+NOR,NOR,Norway,EUR,Europe,P
+NRU,NRU,Nauru,OCE,Oceania,P
+NZL,NZL,New Zealand,OCE,Oceania,P
+OAR,RUS,Olympic Athlete from Russia,EUR,Europe,H
+OMA,OMA,Oman,ASI,Asia,P
+PAK,PAK,Pakistan,ASI,Asia,P
+PAN,PAN,Panama,AME,Americas,P
+PAR,PAR,Paraguay,AME,Americas,P
+PER,PER,Peru,AME,Americas,P
+PHI,PHI,Philippines,ASI,Asia,P
+PLE,PLE,Palestine,ASI,Asia,P
+PLW,PLW,Palau,OCE,Oceania,P
+PNG,PNG,Papua New Guinea,OCE,Oceania,P
+POL,POL,Poland,EUR,Europe,P
+POR,POR,Portugal,EUR,Europe,P
+PRK,PRK,Democratic People's Republic of Korea,ASI,Asia,P
+PUR,PUR,Puerto Rico,AME,Americas,P
+QAT,QAT,Qatar,ASI,Asia,P
+ROC,RUS,ROC,EUR,Europe,H
+ROT,XXB,Refugee Olympic Team,EUR,Europe,H
+ROU,ROU,Romania,EUR,Europe,P
+RSA,RSA,South Africa,AFR,Africa,P
+RUS,RUS,Russian Federation,EUR,Europe,NP
+RWA,RWA,Rwanda,AFR,Africa,P
+SAM,SAM,Samoa,OCE,Oceania,P
+SCG,SCG,Serbia and Montenegro,EUR,Europe,H
+SEN,SEN,Senegal,AFR,Africa,P
+SEY,SEY,Seychelles,AFR,Africa,P
+SGP,SGP,Singapore,ASI,Asia,P
+SKN,SKN,Saint Kitts and Nevis,AME,Americas,P
+SLE,SLE,Sierra Leone,AFR,Africa,P
+SLO,SLO,Slovenia,EUR,Europe,P
+SMR,SMR,San Marino,EUR,Europe,P
+SOL,SOL,Solomon Islands,OCE,Oceania,P
+SOM,SOM,Somalia,AFR,Africa,P
+SRB,SRB,Serbia,EUR,Europe,P
+SRI,SRI,Sri Lanka,ASI,Asia,P
+SSD,SSD,South Sudan,AFR,Africa,P
+STP,STP,Sao Tome and Principe,AFR,Africa,P
+SUD,SUD,Sudan,AFR,Africa,P
+SUI,SUI,Switzerland,EUR,Europe,P
+SUR,SUR,Suriname,AME,Americas,P
+SVK,SVK,Slovakia,EUR,Europe,P
+SWE,SWE,Sweden,EUR,Europe,P
+SWZ,SWZ,Eswatini,AFR,Africa,P
+SYR,SYR,Syrian Arab Republic,ASI,Asia,P
+TAN,TAN,United Republic of Tanzania,AFR,Africa,P
+TCH,TCH,Czechoslovakia,EUR,Europe,H
+TGA,TGA,Tonga,OCE,Oceania,P
+THA,THA,Thailand,ASI,Asia,P
+TJK,TJK,Tajikistan,ASI,Asia,P
+TKM,TKM,Turkmenistan,ASI,Asia,P
+TLS,TLS,Democratic Republic of Timor-Leste,ASI,Asia,P
+TOG,TOG,Togo,AFR,Africa,P
+TPE,TPE,Chinese Taipei,ASI,Asia,P
+TTO,TTO,Trinidad and Tobago,AME,Americas,P
+TUN,TUN,Tunisia,AFR,Africa,P
+TUR,TUR,Türkiye,EUR,Europe,P
+TUV,TUV,Tuvalu,OCE,Oceania,P
+UAE,UAE,United Arab Emirates,ASI,Asia,P
+UGA,UGA,Uganda,AFR,Africa,P
+UKR,UKR,Ukraine,EUR,Europe,P
+URS,URS,USSR,EUR,Europe,H
+URU,URU,Uruguay,AME,Americas,P
+USA,USA,United States of America,AME,Americas,P
+UZB,UZB,Uzbekistan,ASI,Asia,P
+VAN,VAN,Vanuatu,OCE,Oceania,P
+VEN,VEN,Venezuela,AME,Americas,P
+VIE,VIE,Vietnam,ASI,Asia,P
+VIN,VIN,St Vincent and the Grenadines,AME,Americas,P
+YEM,YEM,Yemen,ASI,Asia,P
+YUG,YUG,The Federal Republic of Yugoslavia,EUR,Europe,H
+ZAM,ZAM,Zambia,AFR,Africa,P
+ZIM,ZIM,Zimbabwe,AFR,Africa,P

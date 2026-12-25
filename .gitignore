@@ -1,0 +1,50 @@
+# Virtual environment
+.venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# W&B local run logs (regenerable; may embed local paths)
+wandb/
+
+# Data: raw Kaggle downloads stay local (re-downloadable).
+# Processed parquet + external reference CSVs ARE committed — the dashboard
+# needs them at runtime and they are small (~5 MB total).
+data/raw/
+
+# Model artifacts: random_forest_known_country.joblib is ~96 MB.
+# Recommended: track via Git LFS (see README). Uncomment to ignore instead:
+# models/*.joblib
+
+# Secrets / credentials - NEVER commit
+.kaggle/
+kaggle.json
+.env
+.env.*
+*.local.json
+
+# Logs & temp
+*.log
+app_server.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- unrelated files that live in this folder but are NOT part of the project ----
+# (Unity/Blender installers & scratch files — move them out of the repo folder)
+UnityHubSetup*.exe
+UnitySetup*.exe
+blender-*.zip
+unity_*.json
+unity_dl.html
+tools/
+process_wind.py

@@ -1,0 +1,18 @@
+{
+  "Dummy (mean)": {
+    "mean": -0.0259930376257429,
+    "note": "pooled out-of-fold CV R2 on original scale"
+  },
+  "Linear Regression": {
+    "mean": 0.7035821717900426,
+    "note": "pooled out-of-fold CV R2 on original scale"
+  },
+  "Random Forest": {
+    "mean": 0.7090315085450833,
+    "note": "pooled out-of-fold CV R2 on original scale"
+  },
+  "RF (log1p target)": {
+    "mean": 0.5431104868059543,
+    "note": "CV R2 on original medal scale after expm1 back-transform"
+  }
+}

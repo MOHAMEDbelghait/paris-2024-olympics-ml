@@ -1,0 +1,165 @@
+{
+ "Aquatics Centre": null,
+ "Saint-Quentin-en-Yvelines BMX Stadium": null,
+ "Bercy Arena": {
+  "lat": "48.8380269",
+  "lon": "2.3821965",
+  "display": "Bercy - Arena, Rue de Bercy, Quartier de Bercy, Paris 12e Arrondissement, Paris, Île-de-Fr"
+ },
+ "Bordeaux Stadium": {
+  "lat": "44.7521787",
+  "lon": "-0.5405363",
+  "display": "Stade, Avenue du Général de Gaulle, Les Broustey, Cadaujac, Bordeaux, Gironde, Nouvelle-Aquitaine, F"
+ },
+ "Champ de Mars Arena": {
+  "lat": "48.8561447",
+  "lon": "2.2978204",
+  "display": "Champ-de-Mars, Paris, Île-de-France, France métropolitaine, France"
+ },
+ "Chateauroux Shooting Centre": {
+  "lat": "46.8164221",
+  "lon": "1.7588578",
+  "display": "Centre National de Tir Sportif, Cité des Jardins, Déols, Châteauroux, Indre, Centre-Val de"
+ },
+ "Château de Versailles": {
+  "lat": "48.8044252",
+  "lon": "2.1202853",
+  "display": "Château de Versailles, Place Léon Gambetta, Notre-Dame, Versailles, Yvelines, Île-de-Franc"
+ },
+ "Eiffel Tower Stadium": {
+  "lat": "48.8582599",
+  "lon": "2.2945006",
+  "display": "Tour Eiffel, 5, Avenue Anatole France, Quartier du Gros-Caillou, Paris 7e Arrondissement, "
+ },
+ "Elancourt Hill": {
+  "lat": "48.7681182",
+  "lon": "1.9493520",
+  "display": "Élancourt, Rambouillet, Yvelines, Île-de-France, France métropolitaine, 78990, France"
+ },
+ "Geoffroy-Guichard Stadium": {
+  "lat": "45.4607567",
+  "lon": "4.3900932",
+  "display": "Stade Geoffroy-Guichard, 14, Rue Paul et Pierre Guichard, Le Marais, Montreynaud, Saint-Ét"
+ },
+ "Grand Palais": {
+  "lat": "48.8661614",
+  "lon": "2.3122229",
+  "display": "Grand Palais, Avenue de Selves, Quartier des Champs-Élysées, Paris 8e Arrondissement, Pari"
+ },
+ "Invalides": {
+  "lat": "48.8598983",
+  "lon": "2.3144020",
+  "display": "Esplanade des Invalides, Rue Saint-Dominique, Quartier des Invalides, Paris 7e Arrondissem"
+ },
+ "La Beaujoire Stadium": {
+  "lat": "47.2560050",
+  "lon": "-1.5247552",
+  "display": "Stade de La Beaujoire - Louis Fonteneau, Périphérique Extérieur, La Halvêque, Beaujoire - "
+ },
+ "Porte de La Chapelle Arena": {
+  "lat": "48.8976940",
+  "lon": "2.3592590",
+  "display": "Porte de la Chapelle, Rue de la Chapelle, Quartier de la Chapelle, Paris 18e Arrondissemen"
+ },
+ "La Concorde": {
+  "lat": "48.8655715",
+  "lon": "2.3212248",
+  "display": "Place de la Concorde, Quartier des Champs-Élysées, Paris 8e Arrondissement, Paris, Île-de-"
+ },
+ "Le Bourget Sport Climbing Venue": {
+  "lat": "48.9351403",
+  "lon": "2.4258354",
+  "display": "Le Bourget, Le Raincy, Seine-Saint-Denis, Île-de-France, France métropolitaine, 93350, Fra"
+ },
+ "Golf National": {
+  "lat": "48.7504458",
+  "lon": "2.0765023",
+  "display": "Golf National, Route Forestière de Mérancy, Le Bois des Roches, Magny-les-Hameaux, Rambouillet, Yvel"
+ },
+ "Lyon Stadium": {
+  "lat": "45.7648627",
+  "lon": "4.9812567",
+  "display": "OL Vallée, 10, Avenue Simone Veil, Le Grand Montout, Charpieu, Décines-Charpieu, Lyon, Mét"
+ },
+ "Marseille Marina": {
+  "lat": "43.2945804",
+  "lon": "5.3692811",
+  "display": "Vieux-Port, Quai du Port, Hôtel de Ville, Marseille 2e Arrondissement, Marseille, Bouches-"
+ },
+ "Marseille Stadium": {
+  "lat": "43.2698474",
+  "lon": "5.3959082",
+  "display": "CEPAC Vélodrome, 3, Boulevard Michelet, Saint-Giniez, Marseille 8e Arrondissement, Marseil"
+ },
+ "Saint-Quentin-en-Yvelines Velodrome": null,
+ "Vaires-sur-Marne Nautical Stadium": {
+  "lat": "48.8733776",
+  "lon": "2.6396951",
+  "display": "Vaires-sur-Marne, Torcy, Seine-et-Marne, Île-de-France, France métropolitaine, 77360, France"
+ },
+ "Nice Stadium": {
+  "lat": "43.7051477",
+  "lon": "7.1926033",
+  "display": "Allianz Riviera, Allée Camille Muffat, Saint-Isidore, Nice, Alpes-Maritimes, Provence-Alpe"
+ },
+ "North Paris Arena": {
+  "lat": "48.8287212",
+  "lon": "2.2889813",
+  "display": "Paris Expo Porte de Versailles, Porte de Versailles, Quartier Saint-Lambert, Paris 15e Arr"
+ },
+ "Parc des Princes": {
+  "lat": "48.8413634",
+  "lon": "2.2530693",
+  "display": "Parc des Princes, 24, Rue du Commandant Guilbaud, Quartier d'Auteuil, Paris 16e Arrondisse"
+ },
+ "Paris La Defense Arena": {
+  "lat": "48.8956767",
+  "lon": "2.2296581",
+  "display": "Plenitude Arena, 99, Boulevard de la Défense, Parc Nord, Quartier du Parc Nord, Nanterre, "
+ },
+ "Pierre Mauroy Stadium": {
+  "lat": "50.6127141",
+  "lon": "3.1278339",
+  "display": "Stade Pierre Mauroy, Boulevard de Tournai, Hôtel-de-Ville, Saint-Sauveur, Villeneuve-d'Asc"
+ },
+ "Pont Alexandre III": {
+  "lat": "48.8634697",
+  "lon": "2.3135181",
+  "display": "Pont Alexandre III, Quartier des Champs-Élysées, Paris 8e Arrondissement, Paris, Île-de-Fr"
+ },
+ "Stade Roland-Garros": {
+  "lat": "48.8468690",
+  "lon": "2.2484179",
+  "display": "Stade Roland-Garros, 3, Avenue Gordon-Bennett, Quartier d'Auteuil, Paris 16e Arrondissemen"
+ },
+ "South Paris Arena": {
+  "lat": "48.8287212",
+  "lon": "2.2889813",
+  "display": "Paris Expo Porte de Versailles, Porte de Versailles, Quartier Saint-Lambert, Paris 15e Arr"
+ },
+ "Stade de France": {
+  "lat": "48.9177000",
+  "lon": "2.3504824",
+  "display": "Stade de France - Saint-Denis, Place aux Étoiles, Le Landy, Pleyel - Confluence, Saint-Den"
+ },
+ "Teahupo'o": {
+  "lat": "-17.7373872",
+  "lon": "-149.3149313",
+  "display": "Tahiti Pas Cher, Route de Teahupo’o, Lotissement Tevihono, Afaahiti, Taiarapu-Est, Îles du"
+ },
+ "Trocadéro": {
+  "lat": "48.8623703",
+  "lon": "2.2880959",
+  "display": "Place du Trocadéro, Chaillot, Paris 16e Arrondissement, Paris, Île-de-France, France métropolitaine,"
+ },
+ "Yves-du-Manoir Stadium": {
+  "lat": "48.9302845",
+  "lon": "2.2498802",
+  "display": "Stade Yves-du-Manoir, Rue Paul Bert, Europe, Colombes, Nanterre, Hauts-de-Seine, Île-de-Fr"
+ },
+ "Hôtel de Ville": {
+  "lat": "48.8564263",
+  "lon": "2.3525276",
+  "display": "Hôtel de ville, 4, Place de l'Hôtel de Ville, Quartier Saint-Merri, Paris 4e Arrondissemen"
+ }
+}

@@ -1,0 +1,193 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<title>IOC - ODF Common Codes</title>
+<link rel="stylesheet" type="text/css" href="../assets/odfcodes.css">
+<link rel="stylesheet" type="text/css" href="https://odf.olympictech.org/nav/odf.css">
+<script type="text/javascript" language="javascript" src="../assets/jquery.js"></script>
+<script type="text/javascript" language="javascript" src="../assets/jquery.dataTables.min.js"></script>
+<script type="text/javascript" class="init">
+$(document).ready(function() {
+$('#c_codes').DataTable( {
+initComplete: function () {
+this.api().columns().every( function () {
+var column = this;
+var select = $('<select><option value=""></option></select>')
+.appendTo( $(column.footer()).empty() )
+.on( 'change', function () {
+var val = $.fn.dataTable.util.escapeRegex(
+$(this).val()
+);
+column
+.search( val ? '^'+val+'$' : '', true, false )
+.draw();
+} );
+column.data().unique().sort().each( function ( d, j ) {
+select.append( '<option value="'+d+'">'+d+'</option>' )
+} );
+} );
+}
+} );
+} );
+</script>
+</head>
+<body class="c_codes dt_codes">
+<div class="header"><div class="headtext">Olympic Data Feed - Common Codes</div></div>
+<div class="linkbar"><a href="https://odf.olympictech.org/project.htm" target="_top">Home</a></div>
+<div class="content">
+<div class="dropdown">
+<button onclick="myFunction()" class="dropbtn">Common Codes</button>
+  <div id="myDropdown" class="dropdown-content">
+    <a href="../og_cc/BackgroundType.htm">Background Type</a>
+    <a href="../og_cc/BackgroundSport.htm">Background Sport</a>
+    <a href="../og_cc/Cluster.htm">Cluster</a>
+    <a href="../og_cc/CompetitionCode.htm">Competition Code</a>
+    <a href="../og_cc/Continent.htm">Continent</a>
+    <a href="../og_cc/Country.htm">Country</a>
+    <a href="../og_cc/Discipline.htm">Discipline</a>
+    <a href="../og_cc/DisciplineFunction.htm">Discipline Function</a>
+    <a href="../og_cc/DisciplineGender.htm">Discipline Gender</a>
+    <a href="../og_cc/Event.htm">Event</a>
+    <a href="../og_cc/EventUnit.htm">Event Unit</a>
+    <a href="../og_cc/EventUnitType.htm">Event Unit Type</a>
+    <a href="../og_cc/FunctionCategory.htm">Function Category</a>
+    <a href="../og_cc/H1ReportTitles.htm">H1 Report Titles</a>
+    <a href="../og_cc/Language.htm">Language</a>
+    <a href="../og_cc/Location.htm">Location</a>
+    <a href="../og_cc/MaritalStatus.htm">Marital Status</a>
+    <a href="../og_cc/NewsType.htm">News Type</a>
+    <a href="../og_cc/NewsSport.htm">News Sport</a>
+    <a href="../og_cc/NOC.htm">NOC</a>
+    <a href="../og_cc/Organisation.htm">Organisation</a>
+    <a href="../og_cc/OrganisationType.htm">Organisation Type</a>
+    <a href="../og_cc/ParticipantStatus.htm">Participant Status</a>
+    <a href="../og_cc/PersonGender.htm">Person Gender</a>
+    <a href="../og_cc/Phase.htm">Phase</a>
+    <a href="../og_cc/PhaseType.htm">Phase Type</a>
+    <a href="../og_cc/Positions.htm">Positions</a>
+    <a href="../og_cc/Record.htm">Record</a>
+    <a href="../og_cc/RecordType.htm">Record Type</a>
+    <a href="../og_cc/ResultStatus.htm">Result Status</a>
+    <a href="../og_cc/ScheduleStatus.htm">Schedule Status</a>
+    <a href="../og_cc/SessionType.htm">Session Type</a>
+    <a href="../og_cc/Sport.htm">Sport</a>
+    <a href="../og_cc/SportCodes.htm">Sport Codes</a>
+    <a href="../og_cc/SportGender.htm">Sport Gender</a>
+    <a href="../og_cc/Venue.htm">Venue</a>
+    <a href="../og_cc/WeatherConditions.htm">Weather Conditions</a>
+    <a href="../og_cc/WeatherRegion.htm">Weather Region</a>
+    <a href="../og_cc/VenueWeatherRegion.htm">Weather Region - Venue</a>
+    <a href="../og_cc/WindDirection.htm">Wind Direction</a>
+</div></div>
+<div class="dropdown">
+<button onclick="mySportFunction()" class="dropbtn">Sport Codes</button>
+  <div id="mySportDropdown" class="dropdown-content">
+    <a href="../og_sc/odf_sc_ARC.htm">Archery</a>
+    <a href="../og_sc/odf_sc_ATH.htm">Athletics</a>
+    <a href="../og_sc/odf_sc_BDM.htm">Badminton</a>
+    <a href="../og_sc/odf_sc_BK3.htm">Basketball 3x3</a>
+    <a href="../og_sc/odf_sc_BKB.htm">Basketball</a>
+    <a href="../og_sc/odf_sc_BMF.htm">BMX Freestyle</a>
+    <a href="../og_sc/odf_sc_BMX.htm">BMX Racing</a>
+    <a href="../og_sc/odf_sc_BOX.htm">Boxing</a>
+    <a href="../og_sc/odf_sc_BKG.htm">Breaking</a>
+    <a href="../og_sc/odf_sc_CLB.htm">Climbing</a>
+    <a href="../og_sc/odf_sc_CRD.htm">Road Cycling</a>
+    <a href="../og_sc/odf_sc_CSL.htm">Slalom Canoe</a>
+    <a href="../og_sc/odf_sc_CSP.htm">Sprint Canoe</a>
+    <a href="../og_sc/odf_sc_CTR.htm">Track Cycling</a>
+    <a href="../og_sc/odf_sc_DIV.htm">Diving</a>
+    <a href="../og_sc/odf_sc_EQU.htm">Equestrian</a>
+    <a href="../og_sc/odf_sc_FBL.htm">Football</a>
+    <a href="../og_sc/odf_sc_FEN.htm">Fencing</a>
+    <a href="../og_sc/odf_sc_GEN.htm">General</a>
+    <a href="../og_sc/odf_sc_GAR.htm">Artistic Gymnastics</a>
+    <a href="../og_sc/odf_sc_GLF.htm">Golf</a>
+    <a href="../og_sc/odf_sc_GRY.htm">Rhythmic Gymnastics</a>
+    <a href="../og_sc/odf_sc_GTR.htm">Trampoline</a>
+    <a href="../og_sc/odf_sc_HBL.htm">Handball</a>
+    <a href="../og_sc/odf_sc_HOC.htm">Hockey</a>
+    <a href="../og_sc/odf_sc_JUD.htm">Judo</a>
+    <a href="../og_sc/odf_sc_MPN.htm">Modern Pentathlon</a>
+    <a href="../og_sc/odf_sc_MTB.htm">Mountain Bike</a>
+    <a href="../og_sc/odf_sc_OWS.htm">Marathon Swimming</a>
+    <a href="../og_sc/odf_sc_ROW.htm">Rowing</a>
+    <a href="../og_sc/odf_sc_RU7.htm">Rugby</a>
+    <a href="../og_sc/odf_sc_SAL.htm">Sailing</a>
+    <a href="../og_sc/odf_sc_SHO.htm">Shooting</a>
+    <a href="../og_sc/odf_sc_SKB.htm">Skateboarding</a>
+    <a href="../og_sc/odf_sc_SRF.htm">Surfing</a>
+    <a href="../og_sc/odf_sc_SWA.htm">Artistic Swimming</a>
+    <a href="../og_sc/odf_sc_SWM.htm">Swimming</a>
+    <a href="../og_sc/odf_sc_TEN.htm">Tennis</a>
+    <a href="../og_sc/odf_sc_TKW.htm">Taekwondo</a>
+    <a href="../og_sc/odf_sc_TRI.htm">Triathlon</a>
+    <a href="../og_sc/odf_sc_TTE.htm">Table Tennis</a>
+    <a href="../og_sc/odf_sc_VBV.htm">Beach Volleyball</a>
+    <a href="../og_sc/odf_sc_VVO.htm">Volleyball</a>
+    <a href="../og_sc/odf_sc_WLF.htm">Weightlifting</a>
+    <a href="../og_sc/odf_sc_WPO.htm">Water Polo</a>
+    <a href="../og_sc/odf_sc_WRE.htm">Wrestling</a>
+</div></div>
+<div class="code_title" >Continent</div>
+<hr>
+<table id="c_codes" cellpadding="0" cellspacing="0" border="0" class="display" data-page-length='25'>
+<thead>
+<tr><th>Id</th><th>ENG Description</th><th>FRA Description</th></tr>
+</thead>
+<tbody>
+<tr><td>AFR</td><td>Africa</td><td>Afrique</td></tr>
+<tr><td>AME</td><td>Americas</td><td>Amérique</td></tr>
+<tr><td>ASI</td><td>Asia</td><td>Asie</td></tr>
+<tr><td>EUR</td><td>Europe</td><td>Europe</td></tr>
+<tr><td>OCE</td><td>Oceania</td><td>Océanie</td></tr>
+</tbody>
+<tfoot>
+<tr><th>Id</th><th>ENG Description</th><th>FRA Description</th></tr>
+</tfoot>
+</table>
+</div>
+<p>&nbsp;</p>
+    <script>
+/* When the user clicks on the button,
+toggle between hiding and showing the dropdown content */
+function myFunction() {
+    document.getElementById("myDropdown").classList.toggle("show");
+}
+// Close the dropdown if the user clicks outside of it
+window.onclick = function(event) {
+  if (!event.target.matches('.dropbtn')) {
+    var dropdowns = document.getElementsByClassName("dropdown-content");
+    var i;
+    for (i = 0; i < dropdowns.length; i++) {
+      var openDropdown = dropdowns[i];
+      if (openDropdown.classList.contains('show')) {
+        openDropdown.classList.remove('show');
+      }
+    }
+  }
+}
+</script>
+    <script>
+/* When the user clicks on the button,
+toggle between hiding and showing the dropdown content */
+function mySportFunction() {
+    document.getElementById("mySportDropdown").classList.toggle("show");
+}
+// Close the dropdown if the user clicks outside of it
+window.onclick = function(event) {
+  if (!event.target.matches('.dropbtn')) {
+    var dropdowns = document.getElementsByClassName("dropdown-content");
+    var i;
+    for (i = 0; i < dropdowns.length; i++) {
+      var openDropdown = dropdowns[i];
+      if (openDropdown.classList.contains('show')) {
+        openDropdown.classList.remove('show');
+      }
+    }
+  }
+}
+</script>
+</body>
+</html>

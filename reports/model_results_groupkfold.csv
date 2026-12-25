@@ -1,0 +1,4 @@
+model,pr_auc_mean,pr_auc_std,f1_mean,f1_std
+DecisionTree,0.221,0.029,0.163,0.11
+LogisticRegression,0.24,0.043,0.083,0.028
+RandomForest,0.212,0.031,0.011,0.009

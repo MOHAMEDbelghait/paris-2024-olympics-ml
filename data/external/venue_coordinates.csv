@@ -1,0 +1,36 @@
+venue,lat,lon,source,note
+Aquatics Centre,48.9236,2.3554,"Wikipedia/Wikidata: Centre aquatique olympique (Saint-Denis), 361 av. du Président-Wilson",verified venue
+Bercy Arena,48.8380269,2.3821965,OpenStreetMap via Nominatim,venue
+Bordeaux Stadium,44.7521787,-0.5405363,OpenStreetMap via Nominatim,venue
+Champ de Mars Arena,48.8561447,2.2978204,OpenStreetMap via Nominatim,approximate: landmark/site centroid
+Chateauroux Shooting Centre,46.8164221,1.7588578,OpenStreetMap via Nominatim (query: 'Chateauroux Shooting Centre'),venue
+Château de Versailles,48.8044252,2.1202853,OpenStreetMap via Nominatim,venue
+Eiffel Tower Stadium,48.8582599,2.2945006,OpenStreetMap via Nominatim,approximate: landmark/site centroid
+Elancourt Hill,48.7681182,1.949352,OpenStreetMap via Nominatim,venue
+Geoffroy-Guichard Stadium,45.4607567,4.3900932,OpenStreetMap via Nominatim,venue
+Golf National,48.7504458,2.0765023,OpenStreetMap via Nominatim,venue
+Grand Palais,48.8661614,2.3122229,OpenStreetMap via Nominatim,venue
+Hôtel de Ville,48.8564263,2.3525276,OpenStreetMap via Nominatim,venue
+Invalides,48.8598983,2.314402,OpenStreetMap via Nominatim,approximate: landmark/site centroid
+La Beaujoire Stadium,47.256005,-1.5247552,OpenStreetMap via Nominatim,venue
+La Concorde,48.8655715,2.3212248,OpenStreetMap via Nominatim,approximate: landmark/site centroid
+Le Bourget Sport Climbing Venue,48.9351403,2.4258354,OpenStreetMap via Nominatim,approximate: landmark/site centroid
+Lyon Stadium,45.7648627,4.9812567,OpenStreetMap via Nominatim,venue
+Marseille Marina,43.2945804,5.3692811,OpenStreetMap via Nominatim,venue
+Marseille Stadium,43.2698474,5.3959082,OpenStreetMap via Nominatim,venue
+Nice Stadium,43.7051477,7.1926033,OpenStreetMap via Nominatim,venue
+North Paris Arena,48.8287212,2.2889813,OpenStreetMap via Nominatim,approximate: landmark/site centroid
+Parc des Princes,48.8413634,2.2530693,OpenStreetMap via Nominatim,venue
+Paris La Defense Arena,48.8956767,2.2296581,OpenStreetMap via Nominatim,venue
+Pierre Mauroy Stadium,50.6127141,3.1278339,OpenStreetMap via Nominatim,venue
+Pont Alexandre III,48.8634697,2.3135181,OpenStreetMap via Nominatim,venue
+Porte de La Chapelle Arena,48.897694,2.359259,OpenStreetMap via Nominatim (query: 'Porte de la Chapelle Paris'),approximate: landmark/site centroid
+Saint-Quentin-en-Yvelines BMX Stadium,48.788031,2.03486,Same complex as Vélodrome de Saint-Quentin-en-Yvelines (fr.wikipedia),approximate: shared cycling complex
+Saint-Quentin-en-Yvelines Velodrome,48.788031,2.03486,fr.wikipedia.org/wiki/Vélodrome_de_Saint-Quentin-en-Yvelines,verified venue
+South Paris Arena,48.8287212,2.2889813,OpenStreetMap via Nominatim,approximate: landmark/site centroid
+Stade Roland-Garros,48.846869,2.2484179,OpenStreetMap via Nominatim,venue
+Stade de France,48.9177,2.3504824,OpenStreetMap via Nominatim,venue
+"Teahupo'o, Tahiti",-17.7373872,-149.3149313,OpenStreetMap via Nominatim (query: 'Teahupo'o'),venue
+Trocadéro,48.8623703,2.2880959,OpenStreetMap via Nominatim,approximate: landmark/site centroid
+Vaires-sur-Marne Nautical Stadium,48.864799,2.642499,fr.wikipedia.org/wiki/Base_nautique_de_Vaires-sur-Marne -> Île de loisirs de Vaires-Torcy,verified venue
+Yves-du-Manoir Stadium,48.9302845,2.2498802,OpenStreetMap via Nominatim,venue
