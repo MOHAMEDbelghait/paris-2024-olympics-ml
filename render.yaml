@@ -1,0 +1,18 @@
+# Render Blueprint — Paris 2024 Olympics ML dashboard (FREE plan).
+# Docs: https://render.com/docs/blueprint-spec
+# No credentials belong in this file; PORT is injected by Render automatically.
+services:
+  - type: web
+    name: paris-2024-olympics-ml
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: GRADIO_SERVER_NAME
+        value: 0.0.0.0
+      - key: WANDB_LOG_INFERENCE
+        value: "0"

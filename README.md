@@ -115,7 +115,7 @@ Smoke test (no server needed):
 |---|----------|-----------|-----------------|
 | 03/05 | `03_model_training`, `05_final_models` | Medalist classification | Model A (RF+country): test PR-AUC 0.746 but NOC-grouped 0.212; Model B (LogReg, no country): test PR-AUC 0.309, grouped 0.246 — honest generalization gap documented |
 | 07 | `07_athlete_clustering` | K-Means/Agglomerative on age+height+gender | K=3 chosen for interpretability (silhouette ≈0.335); clusters ≈ gender/stature groups — exploratory, not official categories |
-| 08 | `08_country_medal_regression` | Country medal-total regression (206 NOCs) | RF/Ridge-style linear models reach CV R² ≈ +0.70 vs Dummy ≈ 0 on original scale; associations, not causation |
+| 08 | `08_country_medal_regression` | Country medal-total regression (206 NOCs) | Dummy, Linear Regression, Random Forest and RF with log1p target: pooled out-of-fold CV R² ≈ +0.70 (best test R² 0.778, RF-log1p) vs Dummy ≈ 0 on original scale; associations, not causation |
 
 All metrics, caveats and limitations are in `reports/` — see especially
 `final_model_report.md`, `athlete_clustering_report.md`,
@@ -162,6 +162,7 @@ for the complete breakdown:
 ## Repository notes
 
 - `models/random_forest_known_country.joblib` is ~96 MB — GitHub's hard limit
-  is 100 MB; **Git LFS is recommended** for that file.
+  is 100 MB; **both `.joblib` model files are tracked via Git LFS**
+  (see `.gitattributes`).
 - `data/raw/` is intentionally untracked (Kaggle downloads).
 - No secrets are committed; W&B auth uses environment/login flow only.

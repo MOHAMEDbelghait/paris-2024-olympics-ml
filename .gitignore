@@ -33,6 +33,9 @@ kaggle.json
 *.log
 app_server.log
 
+# Gradio local artifacts (share-tunnel certs etc.)
+.gradio/
+
 # OS / editor
 .DS_Store
 Thumbs.db
