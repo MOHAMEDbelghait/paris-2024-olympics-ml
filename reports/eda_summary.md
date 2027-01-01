@@ -44,7 +44,7 @@ Generated from `notebooks/01_data_exploration.ipynb` (executed, outputs embedded
 
 ## Unresolved decisions
 
-1. Label: "any medallists row" (2,054) vs "is_medallist=True" (2,007).
+1. Label: "any medallists row" (2,054) vs "is_medallist=True" (2,013) — the 47 ambiguous rows cover 41 distinct athletes.
 2. Whether entered-event counts are acceptable features.
 3. Age-12 outlier handling.
 4. Venue-code mapping table; continent/geo/photo external data still needed for dashboard tabs.
