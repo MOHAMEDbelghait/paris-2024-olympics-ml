@@ -1,0 +1,80 @@
+{
+  "created_at": "2027-01-01T19:31:46.290653+00:00",
+  "project": "Paris 2024 Olympic Athlete Medal Prediction",
+  "variant": "compact_model_a_100_trees",
+  "supersedes_for_deployment": "random_forest_known_country.joblib (200 trees) remains the default/rollback artifact",
+  "target": {
+    "name": "won_medal",
+    "definition": "1 if athlete appears anywhere in medallists.csv (Option A, includes team-event squad members); 0 otherwise",
+    "positives": 2054,
+    "negatives": 9059,
+    "positive_rate": 0.1848
+  },
+  "split": {
+    "method": "stratified random 80/20",
+    "random_state": 42,
+    "train_n": 8890,
+    "test_n": 2223
+  },
+  "environment": {
+    "python": "3.13.16",
+    "scikit_learn": "1.10.0"
+  },
+  "model": {
+    "file": "random_forest_known_country_100_trees.joblib",
+    "algorithm": "RandomForestClassifier",
+    "n_estimators": 100,
+    "feature_names": [
+      "age_years",
+      "height",
+      "gender",
+      "country_code",
+      "primary_discipline",
+      "function",
+      "height_missing",
+      "age_outlier",
+      "n_events",
+      "n_events_missing"
+    ],
+    "hyperparameters": {
+      "n_estimators": 100,
+      "class_weight": "balanced_subsample",
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "preprocessing": "ColumnTransformer: median-impute+StandardScaler (numeric), OneHotEncoder(handle_unknown='ignore', sparse_output=False) (categorical)",
+    "recommended_threshold": 0.4,
+    "oof_f1_at_threshold": 0.6831,
+    "artifact_size_mb": 48.2,
+    "load_time_s": 0.1,
+    "single_row_predict_ms": 29.2,
+    "test_metrics": {
+      "accuracy": 0.8884,
+      "precision": 0.7296,
+      "recall": 0.6302,
+      "f1": 0.6762,
+      "roc_auc": 0.8792,
+      "pr_auc": 0.7421
+    },
+    "groupkfold_by_noc": {
+      "pr_auc_mean": 0.2126,
+      "pr_auc_std": 0.0262,
+      "f1_mean": 0.0138,
+      "f1_std": 0.0093
+    },
+    "intended_use_case": "Profiling athletes from NOCs seen during training (known-country predictions). Compact variant for memory-constrained deployments."
+  },
+  "comparison_vs_200_tree_baseline": {
+    "baseline_test_pr_auc": 0.7464,
+    "baseline_test_f1": 0.6807,
+    "baseline_artifact_mb": 96.2,
+    "delta_test_pr_auc": -0.0042,
+    "delta_test_f1": -0.0044
+  },
+  "limitations": [
+    "Single Games edition (Paris 2024) \u2014 no evidence about future Olympics.",
+    "Model A memorizes NOCs seen in training; NOC-grouped PR-AUC (~0.21) shows poor unseen-country generalization by design.",
+    "18.5% positive class \u2014 PR-AUC/F1 are the meaningful metrics.",
+    "Compact variant trades ~0.004 test PR-AUC for ~50% smaller artifact and ~50 MB lower resident memory (measured on Windows)."
+  ]
+}
