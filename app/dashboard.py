@@ -718,22 +718,23 @@ def build_dashboard():
     .kpi-value { font-size: 26px; font-weight: 700; color: #111827; margin: 4px 0; }
     .kpi-sub { font-size: 11px; color: #6b7280; }
     .ath-card { background:#fff; border:1px solid #d1d5db; border-radius:10px;
-                padding:16px 20px; margin:8px 0; }
+                padding:16px 20px; margin:8px 0; color:#111827; }
     .ath-head { display:flex; gap:14px; align-items:center; margin-bottom:10px; }
     .ath-avatar { width:52px; height:52px; border-radius:50%; background:#4C78A8;
                   color:#fff; font-size:20px; font-weight:700; display:flex;
                   align-items:center; justify-content:center; flex-shrink:0; }
     .ath-name { font-size:18px; font-weight:700; color:#111827; }
-    .ath-sub { font-size:12px; color:#6b7280; }
-    .ath-photo-note { font-size:11px; color:#6b7280; font-style:italic; }
+    .ath-sub { font-size:12px; color:#374151; }
+    .ath-photo-note { font-size:11px; color:#4b5563; font-style:italic; }
     .ath-table { width:100%; border-collapse:collapse; font-size:13px; }
-    .ath-table td { padding:5px 8px; border-top:1px solid #e5e7eb; vertical-align:top; }
+    .ath-table td { padding:5px 8px; border-top:1px solid #e5e7eb;
+                    vertical-align:top; color:#111827; }
     .ath-table td:first-child { color:#4b5563; width:170px; }
-    .ath-missing { color:#6b7280; font-style:italic; }
+    .ath-missing { color:#4b5563; font-style:italic; }
     .ath-badge { display:inline-block; padding:2px 10px; border-radius:999px;
                  font-size:12px; font-weight:600; background:#e5e7eb; color:#374151; }
     .ath-badge.medalist { background:#fef3c7; color:#92400e; }
-    .ath-empty { color:#6b7280; font-style:italic; padding:12px 0; }
+    .ath-empty { color:#4b5563; font-style:italic; padding:12px 0; }
     """
 
     with gr.Blocks(title="Paris 2024 Olympics — Analytics & ML Dashboard") as demo:
