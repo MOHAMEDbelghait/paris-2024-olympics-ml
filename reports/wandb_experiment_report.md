@@ -78,6 +78,63 @@ Run `inference_logging_example` (finished): verified W&B table with **5 records*
 
 Task 8 reported LogReg threshold **0.55**; Task 9 Model B metadata says **0.50**. Recomputed in notebook §10: 0.55 belongs to LogReg **with** `country_code` (Task 8 variant); **0.50 is correct** for the saved Model B which excludes `country_code`. `model_metadata.json` carries a clarifying `threshold_note` (value unchanged).
 
+## Task 13.9 additions — learning curves, registry, live monitoring
+
+### Learning curves (classical ML)
+
+Notebook 06 §11 adds **classical-ML learning curves** (not neural-network
+epoch loss — our models have no epochs). `sklearn.learning_curve` on the
+**training split only** (`tr_idx`, 8,890 rows; test untouched): train sizes
+25/50/75/100%, 3-fold stratified CV, scorers `neg_log_loss` +
+`average_precision`, for both final model specs (RF+country, LogReg no
+country). Run **`learning_curves_v1`** (`0qi3w2kq`, finished):
+
+- Model A val PR-AUC rises 0.573 → 0.718 with data size (data-limited-ish);
+  Model B val PR-AUC ~0.27–0.29 flat (feature-limited, not data-limited).
+- Figure: `reports/figures/fig_learning_curves.png` (also logged as media).
+
+### Model Registry — VERIFIED COMPLETE (was unverified)
+
+Registry **`model-registry`** created in org `belghaitmohamed1-ooooooooooozyy-org`.
+Both artifact versions linked as registry collections with aliases
+`production` + `latest`, pointing at the original project artifacts
+(lineage preserved, nothing retrained/re-uploaded):
+
+| Collection | Linked version | Source artifact |
+|---|---|---|
+| `athlete-medal-rf-known-country` | v0 | `paris-2024-olympics-ml/athlete-medal-rf-known-country:v0` |
+| `athlete-medal-logreg-unseen-country` | v0 | `paris-2024-olympics-ml/athlete-medal-logreg-unseen-country:v0` |
+
+Registry URL: https://forge.coreweave.com/wandb/belghaitmohamed1-ooooooooooozyy-org/wandb-registry-model-registry
+Dataset artifact `olympics_ml_dataset:v0` remains accessible in the project.
+
+### Live inference monitoring (app-side, opt-in)
+
+`app/monitoring.py` + dashboard integration: predictions on the
+classification tab can log **anonymous** events to W&B run
+`live_inference_v1` (job_type `inference-monitoring`). Disabled by default;
+enable with `WANDB_LOG_INFERENCE=1` (+ optional `WANDB_ENTITY`,
+`WANDB_PROJECT`). Verified end-to-end: run `v19osj07` (finished) contains
+`inference/probability`, `inference/predicted_medalist`,
+`inference/latency_ms`, `inference/model_*`, `monitor/*` distribution
+counts, feedback counters, and an `inference_events` wandb.Table.
+
+- **Latency** measured with `time.perf_counter()` around the pipeline
+  `predict_proba` call only — NOT browser/network time. First call in a
+  process includes the one-time joblib model load (~1.7 s for the 96 MB RF);
+  warm calls are single-digit ms.
+- **Privacy:** events carry only coarse bins (age/height bands, gender,
+  NOC, discipline, function) + probability/class/threshold/latency/event
+  id. No names, athlete codes, or free text. Optional 👍/👎 feedback binds
+  to the event id only.
+- **Distributions:** every 25 events (and on close) a `wandb.Table` of the
+  session window plus `monitor/*` count metrics (class counts, prob
+  histogram bins, per-feature bin counts, feedback totals) are logged.
+  This is **descriptive** distribution monitoring — not formal drift
+  detection; no statistical test is claimed.
+- If W&B is unavailable/unauthenticated the dashboard shows an explicit
+  status and predictions are unaffected (smoke-tested).
+
 ## Housekeeping notes
 
 - Notebook is idempotent: re-execution skips already-uploaded runs/artifacts.

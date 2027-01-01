@@ -66,6 +66,22 @@ Run `inference_logging_example` (finished, job `inference-demo`) contains table 
 
 ---
 
+## Task 13.9 update — gaps closed (2026-12-31)
+
+The two open items from this audit are now resolved:
+
+1. **Sweep ID:** `wandb_experiment_report.md` corrected earlier; successful
+   sweep is `8mi9nb7r` (10 finished trials, best val PR-AUC 0.6766).
+2. **Model Registry: VERIFIED COMPLETE.** Registry `model-registry` was
+   created and both artifact versions linked:
+   `athlete-medal-rf-known-country:v0` and
+   `athlete-medal-logreg-unseen-country:v0`, aliases `production`+`latest`,
+   verified via API (`is_link=True`, source = original project artifacts).
+   Dataset artifact `olympics_ml_dataset:v0` still accessible.
+3. **New since audit:** learning-curves run `learning_curves_v1`
+   (`0qi3w2kq`) and opt-in live inference monitoring (`app/monitoring.py`,
+   run `live_inference_v1`) — see `wandb_experiment_report.md` §Task 13.9.
+
 ## Overall assessment
 
 **Task 10 is ~90% complete — proceed to Gradio, but close these gaps first (all minor):**
