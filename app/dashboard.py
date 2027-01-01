@@ -462,8 +462,8 @@ characteristics.*
 > These are precomputed analysis results, not a live re-clustering.
 > Global dashboard filters do not apply to this section.
 """
-    except Exception as e:
-        return _exp_error("markdown", f"Clustering overview ({e})")
+    except Exception:
+        return _exp_error("markdown", "Clustering overview")
 
 
 def _cluster_profile_html(cluster_id):
@@ -488,8 +488,10 @@ def _cluster_profile_html(cluster_id):
         <tr><td>Top disciplines</td><td>{r['top_disciplines']}</td></tr>
       </table>
     </div>"""
-    except Exception as e:
-        return f'<div class="ath-card"><div class="ath-empty">{_exp_error("profile", str(e))}</div></div>'
+    except Exception:
+        return ('<div class="ath-card"><div class="ath-empty">'
+                "Athlete profile information is temporarily unavailable. "
+                "Please try again later.</div></div>")
 
 
 def _cluster_sizes_fig():
@@ -508,9 +510,9 @@ def _cluster_static_figures():
         prof_fig = charts.cluster_profile_chart(p)
         sil_fig = charts.silhouette_chart(m["scan_b"], m.get("agglo_b"))
         return prof_fig, sil_fig, None
-    except Exception as e:
+    except Exception:
         empty = charts.empty_notice_figure("Clustering analysis is temporarily unavailable")
-        return empty, empty, _exp_error("figures", str(e))
+        return empty, empty, _exp_error("figures", "Cluster charts")
 
 
 def _reg_overview_md():
@@ -539,8 +541,8 @@ totals across participating Olympic delegations.*
 > These are precomputed analysis results — no model is retrained here, and
 > global dashboard filters do not apply to this section.
 """
-    except Exception as e:
-        return _exp_error("markdown", f"Regression overview ({e})")
+    except Exception:
+        return _exp_error("markdown", "Regression overview")
 
 
 def _reg_metrics_frame():
@@ -574,8 +576,8 @@ def _reg_cv_markdown():
                  "cross-validation "
                  "(e.g. one Linear fold ≈ −2.8), so treat CV as indicative."]
         return "  \n".join(lines)
-    except Exception as e:
-        return _exp_error("markdown", str(e))
+    except Exception:
+        return _exp_error("markdown", "Cross-validation details")
 
 
 def _reg_coef_frame():
@@ -594,9 +596,9 @@ def _reg_static_figures():
         fi = experiments.regression_importance()
         return (charts.regression_compare_chart(m),
                 charts.regression_importance_chart(fi), None)
-    except Exception as e:
+    except Exception:
         empty = charts.empty_notice_figure("Regression analysis is temporarily unavailable")
-        return empty, empty, _exp_error("figures", str(e))
+        return empty, empty, _exp_error("figures", "Regression charts")
 
 
 def _reg_plots(model):
@@ -604,7 +606,7 @@ def _reg_plots(model):
         p = experiments.regression_predictions()
         return (charts.regression_pred_chart(p, model),
                 charts.regression_resid_chart(p, model))
-    except Exception as e:
+    except Exception:
         empty = charts.empty_notice_figure("Prediction charts are temporarily unavailable")
         return empty, empty
 
