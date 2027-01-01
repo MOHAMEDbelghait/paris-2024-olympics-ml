@@ -416,7 +416,7 @@ def cluster_profile_chart(profiles):
                          marker_color="#B08D2E", name="medal %",
                          hovertemplate="%{y:.1f}% medalists (descriptive)<extra></extra>"),
                   row=1, col=3)
-    fig.update_layout(title="Saved cluster profiles (K-Means, K=3, n=5,078)",
+    fig.update_layout(title="Cluster profiles (K-Means, K=3, n=5,078)",
                       margin=dict(t=80, b=30, l=10, r=20), height=380,
                       showlegend=False)
     fig.update_yaxes(title_text="athletes", row=1, col=1)
@@ -468,7 +468,7 @@ def regression_pred_chart(pred_df, model):
     """Actual vs predicted Total medals for one saved model."""
     d = pred_df[pred_df["model"] == model]
     if d.empty:
-        return empty_notice_figure(f"No saved predictions for {model}")
+        return empty_notice_figure(f"No test predictions available for {model}")
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=d["actual_Total"], y=d["predicted_Total"],
                              mode="markers", marker=dict(color="#4C78A8", size=8),
@@ -491,7 +491,7 @@ def regression_resid_chart(pred_df, model):
     """Residuals (actual - predicted) vs predicted, for one saved model."""
     d = pred_df[pred_df["model"] == model].copy()
     if d.empty:
-        return empty_notice_figure(f"No saved predictions for {model}")
+        return empty_notice_figure(f"No test predictions available for {model}")
     d["resid"] = d["actual_Total"] - d["predicted_Total"]
     fig = go.Figure(go.Scatter(
         x=d["predicted_Total"], y=d["resid"], mode="markers",

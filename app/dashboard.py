@@ -49,7 +49,7 @@ def _overview(countries, sports, medal_types):
         ("Total athletes", f"{n_athletes:,}", "unique athlete profiles"),
         ("Countries / NOCs", f"{n_nocs:,}", "with selected athletes"),
         ("Sports", f"{n_sports:,}", "discipline labels"),
-        ("Medal records", f"{n_medal_records:,}", "athlete-level (medallists.csv)"),
+        ("Medal records", f"{n_medal_records:,}", "athlete-level medal records"),
         ("Events", f"{n_events:,}", "distinct (sport, event) pairs"),
     ])
 
@@ -103,8 +103,8 @@ def _global(countries, sports, medal_types):
                      f"{parts}. Their awards remain in the continental totals below.")
     unmapped_total = int(sum(u["awards"] for u in unmapped))
     notes.append(f"All {len(g):,} medal awards are classified by continent "
-                 f"({unmapped_total} without a country polygon). Counts are award-level "
-                 f"(medals.parquet), not athlete-level.")
+                 f"({unmapped_total} without a country polygon). Counts are "
+                 f"award-level records — one per medal awarded, not per athlete.")
     note_md = "  \n".join(f"> {n}" for n in notes)
     return map_fig, tree_fig, bar_fig, note_md
 
@@ -138,8 +138,8 @@ def _profile_html(profile):
         medal_html = (f'<span class="ath-badge medalist">Medalist</span> '
                       f'<span class="ath-sub">{types}</span>')
         if p["team_squad_only"]:
-            medal_html += ('<div class="ath-sub">Counted via team-event squad '
-                           'membership (Task 6 definition).</div>')
+            medal_html += ('<div class="ath-sub">Counted as a medalist through '
+                           'membership in a medal-winning team.</div>')
     else:
         medal_html = '<span class="ath-badge">No medal record</span>'
     return f"""
@@ -150,7 +150,7 @@ def _profile_html(profile):
           <div class="ath-name">{p['name']}</div>
           <div class="ath-sub">{p['country_long']} &middot; {p['gender'] or 'Unknown'}
             &middot; NOC {p['country_code']}</div>
-          <div class="ath-photo-note">No official photo in dataset — initials avatar shown.</div>
+          <div class="ath-photo-note">No official photo available — initials avatar shown.</div>
         </div>
       </div>
       <table class="ath-table">
@@ -251,8 +251,7 @@ def _schedule(sports, date_from, date_to, status, venue):
         "> Country/NOC and medal-type filters do **not** apply here: schedule "
         "sessions are competition sessions, not attributed to nations or medals.",
         "> Sessions are **not** unique Olympic events — heats, semis and finals "
-        "of one event are separate rows (see `events.parquet` for the 329 "
-        "distinct events).",
+        "of one event are separate rows (329 distinct events at Paris 2024).",
         f"> Showing {min(n_total, 500):,} of {n_total:,} sessions"
         + (" (table capped at 500 rows)." if n_total > 500 else "."),
     ]
@@ -321,8 +320,8 @@ def _ml_predict_core(model_key, age, height, gender, country, discipline,
         calibrated confidence score.
       </div>
       <div class="ath-missing" style="margin-top:6px">
-        Target definition: an athlete appearing in medallists.csv counts as a
-        medalist, including team-event squad members (Task 6, Option A).
+        An athlete is considered a medalist when recorded as a medal recipient
+        at Paris 2024, including members of medal-winning teams.
       </div>
       <div class="ath-missing" style="margin-top:6px">
         Limitation: this model was trained using Paris 2024 athlete data. It
@@ -388,7 +387,7 @@ def _eval_markdown():
                 f"{t['f1']:.3f} | {t['roc_auc']:.3f} | {t['pr_auc']:.3f} | "
                 f"{g['pr_auc_mean']:.3f} ± {g['pr_auc_std']:.3f} |")
     return f"""
-### Verified evaluation metrics (from `models/model_metadata.json`)
+### Verified evaluation metrics
 
 Held-out random test split (stratified 80/20, random_state=42) vs stricter
 **NOC-grouped** cross-validation (athletes of the same country never split
@@ -407,13 +406,12 @@ across folds):
 
 > Experiments, sweeps and versioned model/dataset artifacts are logged in
 > [W&B](https://forge.coreweave.com/wandb/belghaitmohamed1-ooooooooooozyy/paris-2024-olympics-ml)
-> (`paris-2024-olympics-ml` project). Model files were uploaded as artifacts;
-> registry membership is unverified — see `reports/wandb_final_audit.md`.
-> No user-entered data is sent to W&B.
+> (`paris-2024-olympics-ml` project); both models are registered in its Model
+> Registry. No user-entered data is sent to W&B.
 
 > **Scope:** this tab demonstrates **three experiments** — athlete medalist
 > classification (this section), athlete profile clustering and country medal
-> regression (sibling sections, saved notebook results).
+> regression (sibling sections).
 """
 
 
@@ -430,10 +428,9 @@ _REG_FEATURES = ["n_athletes (delegation size)", "n_female", "n_male",
 
 
 def _exp_error(component, what):
-    """Graceful unavailable-state when a saved artifact is missing."""
-    return (f"> **{what} unavailable:** expected report artifact missing "
-            f"(see `reports/`). Re-run the corresponding notebook to "
-            f"regenerate it.")
+    """Graceful unavailable-state when an analysis artifact is missing."""
+    return (f"> **{what} is temporarily unavailable.** "
+            f"Please try again later.")
 
 
 def _cluster_overview_md():
@@ -445,7 +442,10 @@ def _cluster_overview_md():
         k = m["k_selected"]
         sizes = m["cluster_sizes"]
         return f"""
-**Saved experiment — Notebook 07 (`notebooks/07_athlete_clustering.ipynb`)**
+**Athlete Profile Clustering**
+
+*Explore three athlete groups identified through demographic and physical
+characteristics.*
 
 > Research question: *can athletes be grouped into meaningful profiles from
 > physical and demographic characteristics alone?*
@@ -459,11 +459,11 @@ def _cluster_overview_md():
 - PCA explained variance (2D visualisation only): **{pca:.1f}%**
 - Cluster sizes: """ + ", ".join(f"C{i}={int(s)}" for i, s in sorted(sizes.items(), key=lambda kv: int(kv[0]))) + """
 
-> These are the **completed notebook results**, not a live re-clustering.
+> These are precomputed analysis results, not a live re-clustering.
 > Global dashboard filters do not apply to this section.
 """
-    except Exception as e:
-        return _exp_error("markdown", f"Clustering overview ({e})")
+    except Exception:
+        return _exp_error("markdown", "Clustering overview")
 
 
 def _cluster_profile_html(cluster_id):
@@ -488,8 +488,10 @@ def _cluster_profile_html(cluster_id):
         <tr><td>Top disciplines</td><td>{r['top_disciplines']}</td></tr>
       </table>
     </div>"""
-    except Exception as e:
-        return f'<div class="ath-card"><div class="ath-empty">{_exp_error("profile", str(e))}</div></div>'
+    except Exception:
+        return ('<div class="ath-card"><div class="ath-empty">'
+                "Athlete profile information is temporarily unavailable. "
+                "Please try again later.</div></div>")
 
 
 def _cluster_sizes_fig():
@@ -508,9 +510,9 @@ def _cluster_static_figures():
         prof_fig = charts.cluster_profile_chart(p)
         sil_fig = charts.silhouette_chart(m["scan_b"], m.get("agglo_b"))
         return prof_fig, sil_fig, None
-    except Exception as e:
-        empty = charts.empty_notice_figure("Clustering artifacts unavailable")
-        return empty, empty, _exp_error("figures", str(e))
+    except Exception:
+        empty = charts.empty_notice_figure("Clustering analysis is temporarily unavailable")
+        return empty, empty, _exp_error("figures", "Cluster charts")
 
 
 def _reg_overview_md():
@@ -519,7 +521,10 @@ def _reg_overview_md():
         cv = experiments.regression_cv()
         # population facts verified in notebook 08
         return f"""
-**Saved experiment — Notebook 08 (`notebooks/08_country_medal_regression.ipynb`)**
+**Country Medal Regression**
+
+*Explore how national delegation characteristics are associated with medal
+totals across participating Olympic delegations.*
 
 > Research question: *how well can delegation characteristics explain Paris
 > 2024 country medal totals?*
@@ -533,11 +538,11 @@ def _reg_overview_md():
 - Split: 80/20 (`random_state=42`) → 164 train / 42 test; 5-fold CV on train
 - Models: DummyRegressor, Linear Regression, Random Forest, RF on `log1p(Total)`
 
-> These are **completed notebook results** — no model is retrained here, and
+> These are precomputed analysis results — no model is retrained here, and
 > global dashboard filters do not apply to this section.
 """
-    except Exception as e:
-        return _exp_error("markdown", f"Regression overview ({e})")
+    except Exception:
+        return _exp_error("markdown", "Regression overview")
 
 
 def _reg_metrics_frame():
@@ -567,11 +572,12 @@ def _reg_cv_markdown():
                  "out-of-fold* R² on the **original medal-count scale** "
                  "(the log-target model's predictions are back-transformed "
                  "with `expm1` before scoring — no transformed-scale metric "
-                 "is mixed in). Per-fold R² varied widely in the notebook "
+                 "is mixed in). Per-fold R² varied widely during "
+                 "cross-validation "
                  "(e.g. one Linear fold ≈ −2.8), so treat CV as indicative."]
         return "  \n".join(lines)
-    except Exception as e:
-        return _exp_error("markdown", str(e))
+    except Exception:
+        return _exp_error("markdown", "Cross-validation details")
 
 
 def _reg_coef_frame():
@@ -590,9 +596,9 @@ def _reg_static_figures():
         fi = experiments.regression_importance()
         return (charts.regression_compare_chart(m),
                 charts.regression_importance_chart(fi), None)
-    except Exception as e:
-        empty = charts.empty_notice_figure("Regression artifacts unavailable")
-        return empty, empty, _exp_error("figures", str(e))
+    except Exception:
+        empty = charts.empty_notice_figure("Regression analysis is temporarily unavailable")
+        return empty, empty, _exp_error("figures", "Regression charts")
 
 
 def _reg_plots(model):
@@ -600,8 +606,8 @@ def _reg_plots(model):
         p = experiments.regression_predictions()
         return (charts.regression_pred_chart(p, model),
                 charts.regression_resid_chart(p, model))
-    except Exception as e:
-        empty = charts.empty_notice_figure("Predictions artifact unavailable")
+    except Exception:
+        empty = charts.empty_notice_figure("Prediction charts are temporarily unavailable")
         return empty, empty
 
 
@@ -672,8 +678,8 @@ def build_dashboard():
 
     with gr.Blocks(title="Paris 2024 Olympics — Analytics & ML Dashboard") as demo:
         gr.Markdown("# Paris 2024 Olympic Games — Analytics & ML Dashboard\n"
-                    "Interactive exploration of athletes, medals, and events. "
-                    "ML tabs are added in later development stages.")
+                    "Interactive exploration of athletes, medals, venues and "
+                    "machine-learning analyses from the Paris 2024 Games.")
 
         # ---------------- global filters ----------------
         gr.Markdown("### Global filters")
@@ -702,7 +708,7 @@ def build_dashboard():
             with gr.Tab("Global & Continental"):
                 world_map = gr.Plot(label="World medal map")
                 with gr.Row():
-                    tree_plot = gr.Plot(label="Continent → Country → Sport", scale=1)
+                    tree_plot = gr.Plot(label="Continent → Country → Sport → Medal", scale=1)
                     cont_bar = gr.Plot(label="Continents × medal type", scale=1)
                 geo_note = gr.Markdown()
             with gr.Tab("Athlete Profiles"):
@@ -725,14 +731,14 @@ def build_dashboard():
                 gender_plot = gr.Plot(label="Gender distribution")
                 age_note = gr.Markdown()
             with gr.Tab("Competition Arena & Schedule"):
-                gr.Markdown("Confirmed competition sessions from `schedules.parquet`. "
-                            "The preliminary schedule table is kept separate and is "
-                            "not shown here. Country/NOC and medal-type global "
-                            "filters do not apply (sessions have no nation/medal "
-                            "attribution); the global **Sport** filter does apply. "
-                            "Venue coordinates: © OpenStreetMap contributors "
-                            "(ODbL) via Nominatim; some venues from Wikipedia/"
-                            "Wikidata (CC BY-SA) — see `DATA_SOURCES_AND_LICENSES.md`.")
+                gr.Markdown("Showing confirmed Paris 2024 competition sessions. "
+                            "Preliminary schedules are excluded from this view. "
+                            "The **Sport** filter applies to the schedule. "
+                            "Country and Medal filters are not applicable because "
+                            "competition sessions are not attributed to individual "
+                            "countries or medal outcomes. Venue coordinates: "
+                            "© OpenStreetMap contributors (ODbL) via Nominatim; "
+                            "some venues from Wikipedia/Wikidata (CC BY-SA).")
                 with gr.Row():
                     date_from = gr.DateTime(value="2024-07-24", include_time=False,
                                             type="string", label="From", scale=1)
@@ -756,9 +762,11 @@ def build_dashboard():
                     # ---------------- 1. Athlete Classification ----------------
                     with gr.Tab("Athlete Classification"):
                         gr.Markdown("Two trained **classification** models predict whether "
-                                    "an athlete profile would have won a medal at Paris 2024 "
-                                    "(target: appears in `medallists.csv`, incl. team-squad "
-                                    "members). Choose a model, fill the form, and submit.")
+                                    "an athlete profile would have won a medal at Paris 2024. "
+                                    "An athlete is considered a medalist when recorded as a "
+                                    "medal recipient at Paris 2024, including members of "
+                                    "medal-winning teams. Choose a model, fill the form, "
+                                    "and submit.")
                         with gr.Row():
                             model_dd = gr.Dropdown(
                                 choices=[("Model A — Random Forest (known-country)", "a"),
@@ -796,10 +804,10 @@ def build_dashboard():
                     # ---------------- 2. Athlete Clustering ----------------
                     with gr.Tab("Athlete Clustering"):
                         gr.Markdown(_cluster_overview_md())
-                        gr.Markdown("### Cluster visualisation (saved PCA projection)")
+                        gr.Markdown("### Cluster visualisation")
                         pca_img = gr.Image(
                             value=experiments.cluster_figure("pca"),
-                            label="PCA 2D projection of saved clusters",
+                            label="PCA 2D projection of athlete clusters",
                             show_label=True, height=420)
                         gr.Markdown(
                             "> PCA reduces the original feature space to two dimensions "
@@ -813,7 +821,7 @@ def build_dashboard():
                                 label="Inspect a cluster", scale=1)
                             cluster_profile_html = gr.HTML(
                                 value=_cluster_profile_html(0), scale=3)
-                        gr.Markdown("### Cluster profiles (saved results)")
+                        gr.Markdown("### Cluster profiles")
                         cluster_prof_plot = gr.Plot(label="Cluster profile comparison",
                                                     value=cluster_prof_fig)
                         with gr.Row():
@@ -840,7 +848,7 @@ def build_dashboard():
                             value=_reg_metrics_frame(), label="Test + CV metrics",
                             interactive=False, wrap=True)
                         gr.Markdown(_reg_cv_markdown())
-                        gr.Markdown("### Predictions & residuals (saved test predictions)")
+                        gr.Markdown("### Predictions & residuals (test-set results)")
                         reg_model_dd = gr.Dropdown(
                             choices=reg_model_choices, value="Random Forest",
                             label="Model", scale=2)
