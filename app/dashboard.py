@@ -712,12 +712,12 @@ def build_dashboard():
 
     css = """
     .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 12px 0 20px; }
-    .kpi { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+    .kpi { background: #fff; border: 1px solid #d1d5db; border-radius: 10px;
            padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
     .kpi-label { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: .04em; }
     .kpi-value { font-size: 26px; font-weight: 700; color: #111827; margin: 4px 0; }
-    .kpi-sub { font-size: 11px; color: #9ca3af; }
-    .ath-card { background:#fff; border:1px solid #e5e7eb; border-radius:10px;
+    .kpi-sub { font-size: 11px; color: #6b7280; }
+    .ath-card { background:#fff; border:1px solid #d1d5db; border-radius:10px;
                 padding:16px 20px; margin:8px 0; }
     .ath-head { display:flex; gap:14px; align-items:center; margin-bottom:10px; }
     .ath-avatar { width:52px; height:52px; border-radius:50%; background:#4C78A8;
@@ -725,11 +725,11 @@ def build_dashboard():
                   align-items:center; justify-content:center; flex-shrink:0; }
     .ath-name { font-size:18px; font-weight:700; color:#111827; }
     .ath-sub { font-size:12px; color:#6b7280; }
-    .ath-photo-note { font-size:11px; color:#9ca3af; font-style:italic; }
+    .ath-photo-note { font-size:11px; color:#6b7280; font-style:italic; }
     .ath-table { width:100%; border-collapse:collapse; font-size:13px; }
-    .ath-table td { padding:5px 8px; border-top:1px solid #f3f4f6; vertical-align:top; }
-    .ath-table td:first-child { color:#6b7280; width:170px; }
-    .ath-missing { color:#9ca3af; font-style:italic; }
+    .ath-table td { padding:5px 8px; border-top:1px solid #e5e7eb; vertical-align:top; }
+    .ath-table td:first-child { color:#4b5563; width:170px; }
+    .ath-missing { color:#6b7280; font-style:italic; }
     .ath-badge { display:inline-block; padding:2px 10px; border-radius:999px;
                  font-size:12px; font-weight:600; background:#e5e7eb; color:#374151; }
     .ath-badge.medalist { background:#fef3c7; color:#92400e; }
