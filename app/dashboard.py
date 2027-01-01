@@ -2,10 +2,12 @@
 
 Remaining tabs are honest placeholders for later development stages.
 """
+import time
+
 import gradio as gr
 import pandas as pd
 
-from . import charts, data, experiments
+from . import charts, data, experiments, monitoring
 from . import models as ml_models
 
 
@@ -278,26 +280,31 @@ def _update_all(countries, sports, medal_types, query, selected,
 
 # ------------------------------------------------- Task 11.5: machine learning
 
-def _ml_predict(model_key, age, height, gender, country, discipline, function,
-                n_events):
+def _ml_predict_core(model_key, age, height, gender, country, discipline,
+                     function, n_events):
+    """Returns (result_html, result_dict|None). result_dict is None for
+    invalid input; otherwise it carries probability/predicted/threshold and
+    the measured inference latency in milliseconds."""
     spec = ml_models.MODELS[model_key]
     if spec["uses_country"] and not country:
         return ('<div class="ath-card"><div class="ath-empty">'
                 "<b>Invalid input:</b> Model A requires a Country/NOC "
-                "selection.</div></div>")
+                "selection.</div></div>"), None
     feats, err = ml_models.build_features(age, height, gender, country,
                                           discipline, function, n_events)
     if err:
         return (f'<div class="ath-card"><div class="ath-empty">'
-                f"<b>Invalid input:</b> {err}</div></div>")
+                f"<b>Invalid input:</b> {err}</div></div>"), None
+    t0 = time.perf_counter()
     r = ml_models.predict(model_key, feats)
+    r["latency_ms"] = (time.perf_counter() - t0) * 1000
     verdict = "Medalist" if r["predicted"] else "Non-medalist"
     cmp_txt = ("at or above" if r["probability"] >= r["threshold"]
                else "below")
     country_note = ("Uses your selected NOC as a feature."
                     if r["uses_country"] else
                     "This model excludes country/NOC by design.")
-    return f"""
+    html = f"""
     <div class="ath-card">
       <div class="ath-head">
         <div class="ath-name">{r['model_label']}</div>
@@ -323,6 +330,40 @@ def _ml_predict(model_key, age, height, gender, country, discipline, function,
         validated predictor of medal outcomes in future Olympic editions.
       </div>
     </div>"""
+    return html, r
+
+
+def _ml_predict(model_key, age, height, gender, country, discipline,
+                function, n_events):
+    """Backward-compatible wrapper: returns only the result HTML."""
+    return _ml_predict_core(model_key, age, height, gender, country,
+                            discipline, function, n_events)[0]
+
+
+def _ml_predict_ui(model_key, age, height, gender, country, discipline,
+                   function, n_events):
+    """Prediction + optional anonymous W&B monitoring + feedback summary."""
+    html, r = _ml_predict_core(model_key, age, height, gender, country,
+                               discipline, function, n_events)
+    if r is not None:
+        monitoring.log_prediction(
+            model_key, r["probability"], r["predicted"], r["threshold"],
+            r["latency_ms"], age, height, gender, country, discipline,
+            function)
+    pos, neg, n = monitoring.feedback_summary()
+    fb = (f"Session feedback: {pos} positive / {neg} negative "
+          f"({n} response{'s' if n != 1 else ''}).") if n else \
+         "Optional feedback on the latest prediction appears after you predict."
+    return html, monitoring.status(), fb
+
+
+def _ml_feedback(value):
+    ok = monitoring.submit_feedback(value)
+    pos, neg, n = monitoring.feedback_summary()
+    if not ok:
+        return "No prediction logged yet — run Predict first."
+    return (f"Feedback recorded ({'positive' if value == 1 else 'negative'}). "
+            f"Session totals: {pos} positive / {neg} negative.")
 
 
 def _ml_importance(model_key):
@@ -643,9 +684,10 @@ def build_dashboard():
             sport_dd = gr.Dropdown(
                 choices=sports, multiselect=True,
                 label="Sport", info="Empty = all sports", scale=2)
-            medal_dd = gr.Dropdown(
-                choices=["Gold", "Silver", "Bronze"], multiselect=True,
-                label="Medal type", info="Empty = all medal types", scale=1)
+            medal_dd = gr.CheckboxGroup(
+                choices=["Gold", "Silver", "Bronze"],
+                label="Medal type",
+                info="None checked = all medal types")
             clear_btn = gr.Button("Clear filters", variant="secondary", scale=1)
 
         kpi_html = gr.HTML()
@@ -740,6 +782,13 @@ def build_dashboard():
                             ml_nevents = gr.Number(label="Events entered (optional)",
                                                    value=None, scale=1)
                             predict_btn = gr.Button("Predict", variant="primary", scale=1)
+                        ml_monitor_md = gr.Markdown(value=monitoring.status())
+                        with gr.Row():
+                            fb_pos_btn = gr.Button("Helpful", scale=1)
+                            fb_neg_btn = gr.Button("Not helpful", scale=1)
+                        fb_status_md = gr.Markdown(
+                            value="Optional anonymous feedback on the latest "
+                                  "prediction (no personal data collected).")
                         gr.Markdown("### Global feature relevance (not per-prediction)")
                         importance_plot = gr.Plot(label="Feature relevance")
                         gr.Markdown(_eval_markdown())
@@ -852,10 +901,12 @@ def build_dashboard():
                           outputs=[profile_html])
         model_dd.change(_ml_model_change, inputs=[model_dd],
                         outputs=[ml_country, importance_plot])
-        predict_btn.click(_ml_predict,
+        predict_btn.click(_ml_predict_ui,
                           inputs=[model_dd, ml_age, ml_height, ml_gender,
                                   ml_country, ml_disc, ml_func, ml_nevents],
-                          outputs=[ml_result])
+                          outputs=[ml_result, ml_monitor_md, fb_status_md])
+        fb_pos_btn.click(lambda: _ml_feedback(1), outputs=[fb_status_md])
+        fb_neg_btn.click(lambda: _ml_feedback(-1), outputs=[fb_status_md])
         cluster_dd.change(_cluster_profile_html, inputs=[cluster_dd],
                           outputs=[cluster_profile_html])
         reg_model_dd.change(_reg_plots, inputs=[reg_model_dd],

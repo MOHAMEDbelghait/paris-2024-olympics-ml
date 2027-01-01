@@ -8,7 +8,7 @@ Defines every KPI and chart on the **Overview & KPIs** tab: source table, column
 |---|---|---|
 | Country / NOC | `athletes.country_code`, `medallists.country_code`, `medals.country_code`, `medals_total.country_code` | Canonical 3-letter NOC codes. `country`/`nationality` are display-only; the 189 rows where they disagree are never mixed — filtering always uses `country_code` (the NOC). |
 | Sport | `athletes.disciplines` (JSON list → set), `medallists.discipline`, `medals.discipline`, `events.sport` | The dataset's 45 "sport" labels are discipline-level (e.g. `Cycling Road`, `3x3 Basketball`) and are identical across `events.sport`, `medallists.discipline`, and `athletes.disciplines`. |
-| Medal type | `medallists.medal_type`, `medals.medal_type` | Stored as `Gold Medal` / `Silver Medal` / `Bronze Medal`; UI shows short names. |
+| Medal type | `medallists.medal_type`, `medals.medal_type` | **CheckboxGroup** (Task 13.10 — assignment requires checkboxes; was a multiselect Dropdown). Stored as `Gold Medal` / `Silver Medal` / `Bronze Medal`; UI shows short names. Empty selection = all types. |
 
 Empty selection = no filtering (all values). "Clear filters" resets all three.
 
@@ -81,7 +81,7 @@ Empty selection = no filtering (all values). "Clear filters" resets all three.
 | Chart | Source | Method |
 |---|---|---|
 | World choropleth | `medals_geo()` (medals ⨝ geo) | groupby `iso3` → count awards → `go.Choropleth`, natural-earth projection, no tiles/API keys |
-| Continent→Country→Sport treemap | same | explicit 3-level ids/labels/parents; `branchvalues='total'`; counts at every level = filtered award rows |
+| Continent→Country→Sport→Medal treemap | same | explicit 4-level ids/labels/parents (`C::`/`K::`/`S::`/`M::`, Task 13.10 added the medal leaf level); `branchvalues='total'`; counts at every level = filtered award rows |
 | Continents × medal-type bars | same | pivot continent × {Gold,Silver,Bronze}; continents sorted by total awards desc; deselected medal types produce no bar (filter applied upstream) |
 
 `data.continent_awards(countries, sports, medal_types)` applies the same three global filters as `medals_mask` — all three filters work on all three charts (unlike Overview standings, there is no granularity limitation here).
@@ -290,3 +290,56 @@ analysis, not future-Games forecasting).
 All artifacts are read lazily once per process (`experiments._cache`). Missing
 files produce an explicit "unavailable — re-run the notebook" notice instead of
 crashing; chart functions fall back to `empty_notice_figure`.
+
+---
+
+# Task 13.9 — Inference monitoring (classification section only)
+
+## What was added
+
+- `app/monitoring.py` — opt-in anonymous W&B logging for classification
+  predictions, plus in-memory event buffer and optional feedback.
+- Classification tab UI: a monitoring status line under the Predict button,
+  "Helpful"/"Not helpful" feedback buttons, and a session feedback counter.
+- `_ml_predict` refactored into `_ml_predict_core` (returns HTML + result
+  dict incl. `latency_ms` measured with `time.perf_counter()` around the
+  pipeline `predict_proba` call — model inference only, not browser/network
+  time) with a backward-compatible wrapper; clustering/regression sections
+  unchanged.
+
+## Enable / disable
+
+Off by default. Enable per process:
+
+```powershell
+$env:WANDB_LOG_INFERENCE="true"   # also accepts 1 / yes
+$env:WANDB_ENTITY="..."           # optional, defaults to logged-in entity
+$env:WANDB_PROJECT="..."          # optional, default paris-2024-olympics-ml
+```
+
+Requires existing `wandb login` or `WANDB_API_KEY`. If W&B is unavailable
+the status line says so and predictions still work.
+
+## Logged fields (anonymous)
+
+`event_id`, `seq`, `timestamp_utc`, `model` (a/b), `predicted_class`,
+`probability`, `threshold`, `latency_ms`, and coarse features only:
+`age_bin`, `height_bin`, `gender`, `country_code`, `discipline`, `function`.
+**Never** names, athlete codes, or free text. Invalid inputs are not logged.
+
+## Monitoring outputs (when enabled)
+
+- Per-event metrics: `inference/probability`, `inference/predicted_medalist`,
+  `inference/latency_ms`, `inference/model_{a,b}` (run `live_inference_v1`).
+- Every 25 events + on exit: `inference_events` wandb.Table (session window)
+  and `monitor/*` summary metrics — event totals, predicted-class counts,
+  mean probability/latency, per-bin feature counts, 10-bin probability
+  histogram, feedback counts.
+- Feedback: 👍/👎 binds to the latest event id only; no personal data.
+
+## Honest scope
+
+Descriptive distribution monitoring only — counts and histograms, **not**
+formal statistical drift detection. Latency includes the one-time joblib
+model load on the first prediction of a process (~1.7 s for the 96 MB RF);
+warm calls are single-digit ms.

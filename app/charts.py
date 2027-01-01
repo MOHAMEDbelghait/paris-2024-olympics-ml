@@ -102,13 +102,17 @@ def world_choropleth(g):
 
 
 def continent_treemap(g):
-    """Continent -> Country -> Sport -> medal award count (award-level)."""
+    """Continent -> Country -> Sport -> Medal -> award count (award-level)."""
     if g.empty:
         return empty_notice_figure("No medal awards match the filters")
-    t = (g.groupby(["continent_name", "country_long", "sport"], dropna=False)
+    t = g.copy()
+    t["medal_short"] = t["medal_type"].map(MEDAL_SHORT).fillna(t["medal_type"])
+    t = (t.groupby(["continent_name", "country_long", "sport", "medal_short"],
+                   dropna=False)
          .size().reset_index(name="awards"))
     t["continent_name"] = t["continent_name"].fillna("Unclassified")
     t["country_long"] = t["country_long"].fillna("Unknown")
+    t["medal_short"] = t["medal_short"].fillna("Unknown")
 
     ids, labels, parents, values = [], [], [], []
     cont_tot = t.groupby("continent_name")["awards"].sum()
@@ -122,10 +126,17 @@ def continent_treemap(g):
         labels.append(r.country_long)
         parents.append(f"C::{r.continent_name}")
         values.append(int(r.awards))
-    for r in t.itertuples():
+    sport_tot = (t.groupby(["continent_name", "country_long", "sport"],
+                           as_index=False)["awards"].sum())
+    for r in sport_tot.itertuples():
         ids.append(f"S::{r.continent_name}|{r.country_long}|{r.sport}")
         labels.append(r.sport)
         parents.append(f"K::{r.continent_name}|{r.country_long}")
+        values.append(int(r.awards))
+    for r in t.itertuples():
+        ids.append(f"M::{r.continent_name}|{r.country_long}|{r.sport}|{r.medal_short}")
+        labels.append(r.medal_short)
+        parents.append(f"S::{r.continent_name}|{r.country_long}|{r.sport}")
         values.append(int(r.awards))
 
     fig = go.Figure(go.Treemap(
@@ -136,7 +147,7 @@ def continent_treemap(g):
         marker=dict(colorscale="Blues", line=dict(width=0.5, color="#fff")),
     ))
     fig.update_layout(
-        title="Medal awards by continent → country → sport",
+        title="Medal awards by continent → country → sport → medal",
         margin=dict(t=50, b=10, l=10, r=10), height=520,
     )
     return fig

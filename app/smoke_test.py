@@ -448,6 +448,139 @@ def main():
     assert len(ch.regression_resid_chart(rpred, "Random Forest").data) == 1
     assert len(ch.regression_compare_chart(rm).data) == 3  # 3 metric panels
 
+    # ---------------- Task 13.9: W&B inference monitoring ----------------
+
+    import os
+    from . import monitoring as mon
+    from .dashboard import _ml_predict_ui, _ml_feedback
+
+    # 51. Disabled by default: status reports disabled, events still safe
+    old_env = os.environ.pop("WANDB_LOG_INFERENCE", None)
+    mon.reset_for_tests()
+    try:
+        assert mon.enabled() is False
+        assert "disabled" in mon.status().lower()
+        # event construction works without W&B (anonymous, coarse)
+        eid = mon.log_prediction("a", 0.62, 1, 0.40, 12.3,
+                                 25, 175, "Male", "FRA", "Judo",
+                                 "Athlete")
+        assert eid and eid.startswith("evt-")
+        ev = list(mon._events)[-1]
+        # privacy: no names/IDs/free text anywhere in the event
+        blob = str(ev).lower()
+        for banned in ("name", "code_athlete", "athlete_code"):
+            assert banned not in ev
+        assert set(ev) == {"event_id", "seq", "timestamp_utc", "model",
+                           "predicted_class", "probability", "threshold",
+                           "latency_ms", "age_bin", "height_bin", "gender",
+                           "country_code", "discipline", "function"}
+        assert ev["model"] == "a" and ev["threshold"] == 0.40
+        assert ev["age_bin"] == "18-25" and ev["height_bin"] == "175-189"
+        assert ev["predicted_class"] == 1 and 0 <= ev["probability"] <= 1
+        assert ev["latency_ms"] > 0
+        # feedback association + summary
+        assert mon.submit_feedback(1) is True
+        assert mon.submit_feedback(0) is False      # no-feedback ignored
+        assert mon.submit_feedback("x") is False    # invalid ignored
+        pos, neg, n = mon.feedback_summary()
+        assert (pos, neg, n) == (1, 0, 1)
+        mon.reset_for_tests()
+        assert mon.submit_feedback(1) is False      # no event -> False
+    finally:
+        if old_env is not None:
+            os.environ["WANDB_LOG_INFERENCE"] = old_env
+        mon.reset_for_tests()
+
+    # 52. Binning edge cases
+    assert mon.age_bin(17) == "<18" and mon.age_bin(18) == "18-25"
+    assert mon.age_bin(26) == "26-35" and mon.age_bin(51) == ">50"
+    assert mon.age_bin(None) == "unknown"
+    assert mon.height_bin(None) == "missing" and mon.height_bin(200) == ">=190"
+    assert mon.height_bin(160) == "160-174"
+
+    # 53. _ml_predict_ui: valid prediction logs an event + returns 3 outputs;
+    #     invalid input returns error HTML and logs nothing
+    mon.reset_for_tests()
+    html_u, status_md, fb_md = _ml_predict_ui(
+        "b", 28, None, "Female", None, "Swimming", "Athlete", 4)
+    assert "Non-medalist" in html_u or "Medalist" in html_u
+    assert "disabled" in status_md.lower()
+    assert len(mon._events) == 1
+    ev2 = list(mon._events)[0]
+    assert ev2["model"] == "b" and ev2["threshold"] == 0.50
+    assert ev2["height_bin"] == "missing"
+    assert ev2["country_code"] == "none"      # Model B form had no country
+    n_before = len(mon._events)
+    html_bad, _, _ = _ml_predict_ui("a", 25, 175, "Male", None,
+                                    "Judo", "Athlete", 3)
+    assert "requires a Country/NOC" in html_bad
+    assert len(mon._events) == n_before       # invalid input not logged
+    # feedback via UI helper associates with the last event
+    assert "recorded" in _ml_feedback(1)
+    mon.reset_for_tests()
+
+    # 54. W&B unavailable path: enabled flag but init fails -> no crash,
+    #     status says unavailable, prediction still works
+    os.environ["WANDB_LOG_INFERENCE"] = "1"
+    mon.reset_for_tests()
+    # force failure by monkeypatching wandb.init inside monitoring
+    import sys, types
+    fake_wandb = types.ModuleType("wandb")
+    def _boom(**kw):
+        raise RuntimeError("no auth")
+    fake_wandb.init = _boom
+    real_wandb = sys.modules.get("wandb")
+    sys.modules["wandb"] = fake_wandb
+    try:
+        html_u2, status_md2, _ = _ml_predict_ui(
+            "a", 25, 175, "Male", "FRA", "Judo", "Athlete", 3)
+        assert "Medalist" in html_u2 or "Non-medalist" in html_u2
+        assert "unavailable" in status_md2.lower()
+        assert len(mon._events) == 1          # event still buffered locally
+    finally:
+        if real_wandb is not None:
+            sys.modules["wandb"] = real_wandb
+        else:
+            del sys.modules["wandb"]
+        os.environ.pop("WANDB_LOG_INFERENCE", None)
+        mon.reset_for_tests()
+
+    # 55. Existing classification output unchanged: _ml_predict still returns
+    #     the same HTML card as the core path (monitoring not involved)
+    from .dashboard import _ml_predict_core
+    assert _ml_predict("a", 25, 175, "Male", "FRA", "Judo", "Athlete", 3) \
+        == _ml_predict_core("a", 25, 175, "Male", "FRA", "Judo",
+                            "Athlete", 3)[0]
+
+    # ---------------- Task 13.10: assignment compliance ----------------
+
+    # 56. Medal Type control is a CheckboxGroup (assignment requirement);
+    #     Country/Sport remain multiselect Dropdowns
+    import inspect
+    from . import dashboard as dash_mod
+    src = inspect.getsource(dash_mod)
+    assert "gr.CheckboxGroup" in src
+    assert 'label="Medal type"' in src
+    # the medal control must not be a Dropdown anymore
+    assert "medal_dd = gr.Dropdown" not in src
+    assert "medal_dd = gr.CheckboxGroup" in src
+    assert src.count("multiselect=True") >= 2  # country + sport still multiselect
+
+    # 57. Treemap is Continent -> Country -> Sport -> Medal (4 levels)
+    tfig = ch.continent_treemap(g_all)
+    tids = list(tfig.data[0].ids)
+    assert any(i.startswith("C::") for i in tids)
+    assert any(i.startswith("K::") for i in tids)
+    assert any(i.startswith("S::") for i in tids)
+    assert any(i.startswith("M::") for i in tids)   # medal leaf level
+    # every medal leaf's parent is a sport node -> hierarchy is consistent
+    parents = list(tfig.data[0].parents)
+    m_idx = [i for i, x in enumerate(tids) if x.startswith("M::")]
+    assert all(parents[i].startswith("S::") for i in m_idx)
+    # medal filter still works with checkbox-style list input
+    g_f = data.continent_awards([], [], ["Gold"])
+    assert set(g_f["medal_type"].unique()) == {"Gold Medal"}
+
     print("All smoke tests passed.")
 
 
