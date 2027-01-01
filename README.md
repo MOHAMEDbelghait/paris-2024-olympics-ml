@@ -1,3 +1,14 @@
+---
+title: Paris 2024 Olympics ML Dashboard
+emoji: 🏅
+colorFrom: blue
+colorTo: indigo
+sdk: gradio
+sdk_version: "6.34.0"
+python_version: "3.12.12"
+app_file: app.py
+---
+
 # Advanced ML Deployment & Rich Analytics — Paris 2024 Olympics
 
 University mini-project: exploratory analysis and classical machine learning
