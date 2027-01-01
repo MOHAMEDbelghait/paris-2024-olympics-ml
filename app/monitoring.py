@@ -77,8 +77,8 @@ def status():
     """Human-readable monitoring status for the dashboard."""
     global _run_state
     if not enabled():
-        return ("Inference logging: **disabled** (set `WANDB_LOG_INFERENCE=1` "
-                "to enable). Predictions work normally without it.")
+        return ("Inference logging: **disabled** on this deployment. "
+                "Predictions work normally without it.")
     run = _ensure_run()
     n = len(_events)
     if run is None:
