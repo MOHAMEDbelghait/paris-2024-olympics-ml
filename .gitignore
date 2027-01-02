@@ -52,3 +52,7 @@ unity_dl.html
 tools/
 process_wind.py
 models/experiments/
+
+# Academic report build temporaries (local only)
+reports/fonts_tmp/
+reports/_pdf_preview/

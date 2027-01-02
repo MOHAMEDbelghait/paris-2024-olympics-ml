@@ -243,13 +243,31 @@ durable and shareable. We tracked 6 baseline runs, a 10-trial sweep, a
 dataset artifact, and two model artifacts with lineage.
 
 **43. Is the W&B registry verified?**
-No — artifacts are uploaded and browsable, but registry membership needs a
-manual "Add to Registry" click. We don't claim it's done.
+Yes — verified by live API audit and artifact-publication runs.
+Registry `model-registry` (org `belghaitmohamed1-ooooooooooozyy-org`)
+contains five collections:
 
-**44. How would you deploy this publicly?**
-Two options documented: (a) temporary Gradio `share=True` link via
-`GRADIO_SHARE=true` — laptop must stay online; (b) Hugging Face Space —
-repo is Spaces-ready per the Task 13.1 audit, deployment pending.
+| Collection | Version | Aliases | Model |
+|---|---|---|---|
+| `athlete-medal-rf-known-country` | v1 | `latest`, `production` | compact 100-tree Model A (matches production) |
+| `athlete-medal-rf-known-country` | v0 | `baseline-200-tree` | original 200-tree Model A (historical) |
+| `athlete-medal-logreg-unseen-country` | v0 | `latest`, `production` | Model B |
+| `country-medal-regressor-plain` | v0 | `latest`, `bundled-in-render-app` | plain medal regression |
+| `country-medal-regressor-log1p` | v0 | `latest`, `bundled-in-render-app` | log1p medal regression |
+
+All registered `.joblib` files were verified byte-identical (SHA-256) to
+the production repo files. **Important:** the production Gradio app loads
+models bundled via Git LFS (`MODEL_A_VARIANT=compact` selects the 100-tree
+file); it does **not** fetch from Registry — aliases are lifecycle
+metadata only, not a deployment mechanism.
+
+**44. How is this deployed publicly?**
+Live on Render Free:
+<https://paris-2024-olympics-ml-2.onrender.com/> — service
+`paris-2024-olympics-ml-2`, branch `main`, start `python app.py`, with
+`MODEL_A_VARIANT=compact` required to keep Model A within the 512 MB
+instance limit. A Hugging Face Space remains a documented alternative;
+temporary Gradio `share=True` links were also used during development.
 
 **45. What are the project's biggest weaknesses?**
 Single edition (no temporal validation), 54% missing height, country

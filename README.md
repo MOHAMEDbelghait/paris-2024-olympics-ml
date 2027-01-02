@@ -131,7 +131,9 @@ Smoke test (no server needed):
 All metrics, caveats and limitations are in `reports/` — see especially
 `final_model_report.md`, `athlete_clustering_report.md`,
 `country_medal_regression_report.md`, `model_explainability.md`,
-`wandb_final_audit.md`.
+`wandb_final_audit.md`. The full academic project report is published as
+`academic_final_report.pdf` (editable `academic_final_report.docx` and
+Markdown source `academic_final_report.md` alongside it).
 
 **Honest limitations:** models are trained and evaluated on a single Olympic
 edition; probabilities are not calibrated; country-level regression explains
@@ -163,9 +165,15 @@ Jupyter (nbformat/nbconvert) · W&B · country_converter · lxml
 
 ## Deployment
 
-**Pending.** A Hugging Face Spaces deployment is planned; see
-`reports/task_13_1_repository_readiness_audit.md` for the readiness audit
-and recommended Space configuration. The app is not yet publicly deployed.
+**Live on Render (Free plan):**
+<https://paris-2024-olympics-ml-2.onrender.com/>
+
+- Service: `paris-2024-olympics-ml-2` (Render, Frankfurt, Free instance)
+- Branch: `main` · build `pip install -r requirements.txt` · start `python app.py`
+- Required env var: `MODEL_A_VARIANT=compact` (selects the memory-efficient
+  100-tree Model A; without it the app falls back to the original 200-tree
+  model, which exceeds the Free instance's 512 MB RAM limit)
+- A Hugging Face Spaces deployment remains a possible future alternative.
 
 ## Licensing & attribution
 

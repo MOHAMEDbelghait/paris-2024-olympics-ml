@@ -64,7 +64,7 @@ Consistent with `reports/model_comparison.md`. (Cosmetic: one crashed duplicate 
 
 Both artifacts' metadata verified: algorithm, feature names, recommended threshold (0.4 / 0.5), test metrics, intended use case, limitations, and **dataset lineage** → `olympics_ml_dataset:latest`. Local `.joblib` files untouched.
 
-**Registry status: UNVERIFIED — manual action required.** Artifacts are uploaded and browsable under the project's Artifacts panel, but membership in the W&B Model Registry could not be confirmed programmatically (`link_artifact` was attempted; verification pending). **Action:** open each artifact in the UI and use *Add to Registry* if not already listed. Do not assume registration is complete.
+**Registry status: VERIFIED (superseded — see "Model Registry — VERIFIED COMPLETE" below, extended by the artifact-publication runs).** All five production models are now registered: compact RF100 holds `production`+`latest` in `athlete-medal-rf-known-country` (RF200 kept as `baseline-200-tree`), Model B unchanged, and both country regressors registered with `bundled-in-render-app`.
 
 ## Evaluation visualizations
 
