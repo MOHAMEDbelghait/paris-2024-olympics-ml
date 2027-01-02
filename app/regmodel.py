@@ -122,21 +122,26 @@ def partition_of(noc):
     return "unknown"
 
 
+class RegressionInputError(ValueError):
+    """Expected, user-safe validation failure (unknown NOC, insufficient
+    delegation features). Only these messages may be shown in the UI."""
+
+
 def predict(noc, variant="plain"):
     """Real model inference for one NOC.
 
     Returns dict with raw + display estimates, actual total, the exact
     feature vector used, partition label, and model metrics — or raises
-    ValueError for an unknown NOC / insufficient features.
+    RegressionInputError for an unknown NOC / insufficient features.
     """
     idx = _build_country_index()
     if noc not in idx:
-        raise ValueError(f"Unknown NOC code: {noc!r}")
+        raise RegressionInputError(f"Unknown NOC code: {noc!r}")
     entry = idx[noc]
     feats = entry["features"]
     vec = np.array([[feats[c] for c in FEATURE_COLS]], dtype=float)
     if not np.isfinite(vec).all():
-        raise ValueError(
+        raise RegressionInputError(
             f"Insufficient delegation data for {entry['name']} "
             f"(non-finite feature values); cannot produce an estimate.")
 

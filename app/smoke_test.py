@@ -623,23 +623,43 @@ def main():
     assert list(fdf["feature"]) == regmodel.FEATURE_COLS
     html_bad, fdf_bad = _reg_predict("XXX", "plain")
     assert "Unknown NOC" in html_bad and len(fdf_bad) == 0
+
+    # 61a-bis. Task 13.16.11: insufficient-data validation still surfaces
+    real_idx = regmodel._build_country_index()
+    saved_index = regmodel._country_index
+    try:
+        bad = dict(real_idx)
+        e = dict(real_idx["USA"])
+        e["features"] = dict(e["features"])
+        e["features"]["n_athletes"] = float("nan")
+        bad["NANX"] = e
+        regmodel._country_index = bad
+        html_nan, fdf_nan = _reg_predict("NANX", "plain")
+        assert "Insufficient delegation data" in html_nan
+        assert len(fdf_nan) == 0
+    finally:
+        regmodel._country_index = saved_index
     html_log, _ = _reg_predict("FRA", "log1p")
     assert "log1p" in html_log and "held-out test" in html_log
 
     # 61b. Task 13.16.10: inference failures must not leak internals
     real_load = regmodel.load_model
     try:
-        def boom(variant="plain"):
-            raise RuntimeError(
-                r"load failed: C:\Users\Mohamed\secret\model.joblib")
-        regmodel.load_model = boom
         regmodel._cache.clear()
-        html_err, fdf_err = _reg_predict("USA", "plain")
-        assert "Unable to produce an estimate right now" in html_err
-        assert "Please try again later" in html_err
-        assert "C:\\Users" not in html_err and "secret" not in html_err
-        assert "RuntimeError" not in html_err and "Traceback" not in html_err
-        assert len(fdf_err) == 0
+        for exc in (RuntimeError(
+                r"load failed: C:\Users\Mohamed\secret\model.joblib"),
+                ValueError(
+                r"bad input: C:\Users\Mohamed\secret\model.joblib")):
+            def boom2(variant="plain", _e=exc):
+                raise _e
+            regmodel.load_model = boom2
+            html_err, fdf_err = _reg_predict("USA", "plain")
+            assert "Unable to produce an estimate right now" in html_err
+            assert "Please try again later" in html_err
+            assert "C:\\Users" not in html_err and "secret" not in html_err
+            assert type(exc).__name__ not in html_err
+            assert "Traceback" not in html_err
+            assert len(fdf_err) == 0
     finally:
         regmodel.load_model = real_load
         regmodel._cache.clear()

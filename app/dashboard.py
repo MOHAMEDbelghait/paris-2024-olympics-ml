@@ -623,9 +623,8 @@ def _reg_predict(noc, variant):
     empty = pd.DataFrame()
     try:
         r = regmodel.predict(noc, variant)
-    except ValueError as e:
-        # Intentional validation messages only (unknown NOC, insufficient
-        # delegation data) — safe, fixed strings defined in app.regmodel.
+    except regmodel.RegressionInputError as e:
+        # Only explicitly safe validation messages reach the UI.
         return (f'<div class="ath-card"><div class="ath-empty">'
                 f"{e}</div></div>"), empty
     except Exception:
