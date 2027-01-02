@@ -2,13 +2,16 @@
 
 Remaining tabs are honest placeholders for later development stages.
 """
+import logging
 import time
 
 import gradio as gr
 import pandas as pd
 
-from . import charts, data, experiments, monitoring
+from . import charts, data, experiments, monitoring, regmodel
 from . import models as ml_models
+
+log = logging.getLogger(__name__)
 
 
 def _kpi_cards(items):
@@ -611,6 +614,71 @@ def _reg_plots(model):
         return empty, empty
 
 
+def _reg_predict(noc, variant):
+    """Interactive medal-total estimate for one NOC (Task 13.16.5).
+
+    Returns (result_html, features_dataframe). Real model inference via
+    app.regmodel — no simulation. Independent of global dashboard filters.
+    """
+    empty = pd.DataFrame()
+    try:
+        r = regmodel.predict(noc, variant)
+    except regmodel.RegressionInputError as e:
+        # Only explicitly safe validation messages reach the UI.
+        return (f'<div class="ath-card"><div class="ath-empty">'
+                f"{e}</div></div>"), empty
+    except Exception:
+        # Never leak internals (paths, tracebacks) into the UI.
+        log.exception("regression inference failed (noc=%r variant=%r)",
+                      noc, variant)
+        return ('<div class="ath-card"><div class="ath-empty">'
+                "Unable to produce an estimate right now. "
+                "Please try again later.</div></div>"), empty
+
+    feat_rows = [{"feature": k,
+                  "value": (round(v, 3) if isinstance(v, float) else v)}
+                 for k, v in r["features"].items()]
+    part_txt = ("held-out test NOC — genuinely out-of-sample estimate"
+                if r["partition"] == "held-out test"
+                else "training NOC — in-sample estimate, not independent validation")
+    neg_note = (
+        f"<br><b>Transparency note:</b> the model's raw output was "
+        f"<b>{r['raw_estimate']:.2f}</b> (negative). Medal counts cannot be "
+        f"negative, so the estimate shown is clamped at 0 — the raw value is "
+        f"reported here rather than hidden."
+        if r["negative_raw"] else "")
+    diff = r["difference"]
+    diff_txt = f"{diff:+.1f}" if diff >= 0 else f"{diff:.1f}"
+    html = f"""
+<div class="ath-card">
+  <div class="ath-head">
+    <div class="ath-avatar">{r['noc'][:2]}</div>
+    <div>
+      <div class="ath-name">{r['country']}</div>
+      <div class="ath-sub">{r['variant_label']} · {part_txt}</div>
+    </div>
+  </div>
+  <table class="ath-table">
+    <tr><td>Estimated Paris 2024 medal total</td>
+        <td><b>{r['estimate']:.1f}</b> medals</td></tr>
+    <tr><td>Official Paris 2024 result</td>
+        <td><b>{int(r['actual_total'])}</b> medals</td></tr>
+    <tr><td>Estimate − actual</td><td>{diff_txt} medals</td></tr>
+    <tr><td>Model test R² / CV R²</td>
+        <td>{r['test_r2']:.3f} / {r['cv_r2']:.3f}</td></tr>
+  </table>
+  <div class="ath-sub" style="margin-top:8px">
+    This is a model <b>estimate</b> for Paris 2024 from observed Paris 2024
+    delegation characteristics — <b>not a forecast</b> for future Olympics.
+    {"The log1p variant scored better on the original test split but worse under "
+      "cross-validation — both are shown honestly." if r['variant'] == 'log1p' else
+      "Association model on a single Games edition; feature importance is not causation."}
+    {neg_note}
+  </div>
+</div>"""
+    return html, pd.DataFrame(feat_rows)
+
+
 def _reg_limitations_md():
     return """
 > **Limitation:** this experiment explains associations *within* the Paris 2024
@@ -649,31 +717,35 @@ def build_dashboard():
                          ("Linear Regression", "Linear Regression"),
                          ("Random Forest", "Random Forest"),
                          ("RF (log1p target)", "RF (log1p target)")]
+    # Task 13.16.5: interactive inference options (all 206 participating NOCs)
+    reg_noc_opts = regmodel.country_options()
+    reg_variant_choices = [(v["label"], k) for k, v in regmodel.VARIANTS.items()]
 
     css = """
     .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 12px 0 20px; }
-    .kpi { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+    .kpi { background: #fff; border: 1px solid #d1d5db; border-radius: 10px;
            padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
     .kpi-label { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: .04em; }
     .kpi-value { font-size: 26px; font-weight: 700; color: #111827; margin: 4px 0; }
-    .kpi-sub { font-size: 11px; color: #9ca3af; }
-    .ath-card { background:#fff; border:1px solid #e5e7eb; border-radius:10px;
-                padding:16px 20px; margin:8px 0; }
+    .kpi-sub { font-size: 11px; color: #6b7280; }
+    .ath-card { background:#fff; border:1px solid #d1d5db; border-radius:10px;
+                padding:16px 20px; margin:8px 0; color:#111827; }
     .ath-head { display:flex; gap:14px; align-items:center; margin-bottom:10px; }
     .ath-avatar { width:52px; height:52px; border-radius:50%; background:#4C78A8;
                   color:#fff; font-size:20px; font-weight:700; display:flex;
                   align-items:center; justify-content:center; flex-shrink:0; }
     .ath-name { font-size:18px; font-weight:700; color:#111827; }
-    .ath-sub { font-size:12px; color:#6b7280; }
-    .ath-photo-note { font-size:11px; color:#9ca3af; font-style:italic; }
+    .ath-sub { font-size:12px; color:#374151; }
+    .ath-photo-note { font-size:11px; color:#4b5563; font-style:italic; }
     .ath-table { width:100%; border-collapse:collapse; font-size:13px; }
-    .ath-table td { padding:5px 8px; border-top:1px solid #f3f4f6; vertical-align:top; }
-    .ath-table td:first-child { color:#6b7280; width:170px; }
-    .ath-missing { color:#9ca3af; font-style:italic; }
+    .ath-table td { padding:5px 8px; border-top:1px solid #e5e7eb;
+                    vertical-align:top; color:#111827; }
+    .ath-table td:first-child { color:#4b5563; width:170px; }
+    .ath-missing { color:#4b5563; font-style:italic; }
     .ath-badge { display:inline-block; padding:2px 10px; border-radius:999px;
                  font-size:12px; font-weight:600; background:#e5e7eb; color:#374151; }
     .ath-badge.medalist { background:#fef3c7; color:#92400e; }
-    .ath-empty { color:#6b7280; font-style:italic; padding:12px 0; }
+    .ath-empty { color:#4b5563; font-style:italic; padding:12px 0; }
     """
 
     with gr.Blocks(title="Paris 2024 Olympics — Analytics & ML Dashboard") as demo:
@@ -843,6 +915,27 @@ def build_dashboard():
                     # ---------------- 3. Country Medal Regression ----------------
                     with gr.Tab("Country Medal Regression"):
                         gr.Markdown(_reg_overview_md())
+                        gr.Markdown("### Try it — estimate a country's Paris 2024 medal total")
+                        gr.Markdown(
+                            "Select any participating NOC and run **real model "
+                            "inference**: the seven delegation features are "
+                            "computed from the actual athlete data, exactly as "
+                            "in training. Independent of the global filters "
+                            "above — this model uses its own country-level "
+                            "population.")
+                        with gr.Row():
+                            reg_noc_dd = gr.Dropdown(
+                                choices=reg_noc_opts, value=reg_noc_opts[0][1],
+                                label="Country / NOC", scale=3)
+                            reg_variant_dd = gr.Dropdown(
+                                choices=reg_variant_choices, value="plain",
+                                label="Model variant", scale=2)
+                            reg_predict_btn = gr.Button(
+                                "Predict medal count", variant="primary", scale=1)
+                        reg_result_html = gr.HTML()
+                        reg_feat_df = gr.Dataframe(
+                            label="Delegation features used by the model",
+                            interactive=False, wrap=True)
                         gr.Markdown("### Model comparison (test set, original medal scale)")
                         reg_metrics_df = gr.Dataframe(
                             value=_reg_metrics_frame(), label="Test + CV metrics",
@@ -919,6 +1012,9 @@ def build_dashboard():
                           outputs=[cluster_profile_html])
         reg_model_dd.change(_reg_plots, inputs=[reg_model_dd],
                             outputs=[reg_pred_plot, reg_resid_plot])
+        reg_predict_btn.click(_reg_predict,
+                              inputs=[reg_noc_dd, reg_variant_dd],
+                              outputs=[reg_result_html, reg_feat_df])
 
         # initial render
         demo.load(update, inputs=filter_inputs, outputs=dash_outputs)

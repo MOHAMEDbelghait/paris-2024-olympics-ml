@@ -1,3 +1,14 @@
+---
+title: Paris 2024 Olympics ML Dashboard
+emoji: 🏅
+colorFrom: blue
+colorTo: indigo
+sdk: gradio
+sdk_version: "6.34.0"
+python_version: "3.12.12"
+app_file: app.py
+---
+
 # Advanced ML Deployment & Rich Analytics — Paris 2024 Olympics
 
 University mini-project: exploratory analysis and classical machine learning
@@ -131,6 +142,16 @@ associations, not future medal outcomes; ~54% of athletes lack height data.
 Experiments, sweeps and model artifacts are logged to the W&B project
 `paris-2024-olympics-ml` (Forge/CoreWeave instance):
 <https://forge.coreweave.com/wandb/belghaitmohamed1-ooooooooooozyy/paris-2024-olympics-ml>
+
+A shareable lifecycle report — dataset versioning, experiment tracking,
+the Random Forest sweep, the model registry, and inference telemetry —
+is published as a W&B Report:
+<https://forge.coreweave.com/wandb/belghaitmohamed1-ooooooooooozyy/paris-2024-olympics-ml/reports/Paris-2024-Olympics-%E2%80%94-MLOps-Lifecycle-&-Monitoring--VmlldzoxODQ5NjI1Nw==>
+
+The W&B project itself is currently private; the report link above is the
+reviewer-facing entry point (share link enabled). To open the full project
+without a W&B login, set the project visibility to **Public** in the
+project settings on the Forge instance.
 
 The dashboard needs **no** W&B API key — the link is informational only.
 Notebook 06 documents the optional `wandb login` / `WANDB_API_KEY` flow.
