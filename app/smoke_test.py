@@ -621,10 +621,28 @@ def main():
     assert "Estimated Paris 2024 medal total" in html
     assert "126" in html and "training" in html
     assert list(fdf["feature"]) == regmodel.FEATURE_COLS
-    html_bad, _ = _reg_predict("XXX", "plain")
-    assert "Could not produce" in html_bad
+    html_bad, fdf_bad = _reg_predict("XXX", "plain")
+    assert "Unknown NOC" in html_bad and len(fdf_bad) == 0
     html_log, _ = _reg_predict("FRA", "log1p")
     assert "log1p" in html_log and "held-out test" in html_log
+
+    # 61b. Task 13.16.10: inference failures must not leak internals
+    real_load = regmodel.load_model
+    try:
+        def boom(variant="plain"):
+            raise RuntimeError(
+                r"load failed: C:\Users\Mohamed\secret\model.joblib")
+        regmodel.load_model = boom
+        regmodel._cache.clear()
+        html_err, fdf_err = _reg_predict("USA", "plain")
+        assert "Unable to produce an estimate right now" in html_err
+        assert "Please try again later" in html_err
+        assert "C:\\Users" not in html_err and "secret" not in html_err
+        assert "RuntimeError" not in html_err and "Traceback" not in html_err
+        assert len(fdf_err) == 0
+    finally:
+        regmodel.load_model = real_load
+        regmodel._cache.clear()
 
     # 62. Classification + clustering/regression artifacts unaffected
     from . import models as cls_models

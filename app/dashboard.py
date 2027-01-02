@@ -2,6 +2,7 @@
 
 Remaining tabs are honest placeholders for later development stages.
 """
+import logging
 import time
 
 import gradio as gr
@@ -9,6 +10,8 @@ import pandas as pd
 
 from . import charts, data, experiments, monitoring, regmodel
 from . import models as ml_models
+
+log = logging.getLogger(__name__)
 
 
 def _kpi_cards(items):
@@ -617,12 +620,21 @@ def _reg_predict(noc, variant):
     Returns (result_html, features_dataframe). Real model inference via
     app.regmodel — no simulation. Independent of global dashboard filters.
     """
+    empty = pd.DataFrame()
     try:
         r = regmodel.predict(noc, variant)
-    except Exception as e:
-        empty = pd.DataFrame()
+    except ValueError as e:
+        # Intentional validation messages only (unknown NOC, insufficient
+        # delegation data) — safe, fixed strings defined in app.regmodel.
         return (f'<div class="ath-card"><div class="ath-empty">'
-                f"Could not produce an estimate: {e}</div></div>"), empty
+                f"{e}</div></div>"), empty
+    except Exception:
+        # Never leak internals (paths, tracebacks) into the UI.
+        log.exception("regression inference failed (noc=%r variant=%r)",
+                      noc, variant)
+        return ('<div class="ath-card"><div class="ath-empty">'
+                "Unable to produce an estimate right now. "
+                "Please try again later.</div></div>"), empty
 
     feat_rows = [{"feature": k,
                   "value": (round(v, 3) if isinstance(v, float) else v)}
