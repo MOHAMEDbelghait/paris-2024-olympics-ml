@@ -132,8 +132,9 @@ All metrics, caveats and limitations are in `reports/` — see especially
 `final_model_report.md`, `athlete_clustering_report.md`,
 `country_medal_regression_report.md`, `model_explainability.md`,
 `wandb_final_audit.md`. The full academic project report is published as
-`academic_final_report.pdf` (editable `academic_final_report.docx` and
-Markdown source `academic_final_report.md` alongside it).
+[PDF](reports/academic_final_report.pdf) (editable
+[DOCX](reports/academic_final_report.docx), Markdown
+[source](reports/academic_final_report.md)).
 
 **Honest limitations:** models are trained and evaluated on a single Olympic
 edition; probabilities are not calibrated; country-level regression explains
@@ -146,8 +147,9 @@ Experiments, sweeps and model artifacts are logged to the W&B project
 <https://forge.coreweave.com/wandb/belghaitmohamed1-ooooooooooozyy/paris-2024-olympics-ml>
 
 A shareable lifecycle report — dataset versioning, experiment tracking,
-the Random Forest sweep, the model registry, and inference telemetry —
-is published as a W&B Report:
+the Random Forest sweep, the model registry, and inference-logging
+monitoring (opt-in demo; disabled in production) — is published as a
+W&B Report:
 <https://forge.coreweave.com/wandb/belghaitmohamed1-ooooooooooozyy/paris-2024-olympics-ml/reports/Paris-2024-Olympics-%E2%80%94-MLOps-Lifecycle-&-Monitoring--VmlldzoxODQ5NjI1Nw==>
 
 The W&B project itself is currently private; the report link above is the
