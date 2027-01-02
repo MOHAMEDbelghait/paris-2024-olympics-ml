@@ -95,8 +95,10 @@ From the project root:
 
 Opens at http://127.0.0.1:7860 (local only). Five tabs:
 
-- **Overview & KPIs** — medal KPIs, donut, top-10 standings; global filters
-  (country/NOC, sport, medal type) apply throughout.
+- **Overview & KPIs** — medal KPIs, donut, top-10 standings. Global filters
+  (country/NOC, sport, medal type) are shared across the filter-aware
+  dashboard views; Athlete Clustering and Country Medal Regression use
+  fixed experiment populations and are not affected by these filters.
 - **Global & Continental** — world choropleth, continent→country→sport
   treemap, continent medal bars (NOC→continent reference + ISO3 polygons).
 - **Athlete Profiles** — case-insensitive name search over the filtered
@@ -131,7 +133,10 @@ Smoke test (no server needed):
 All metrics, caveats and limitations are in `reports/` — see especially
 `final_model_report.md`, `athlete_clustering_report.md`,
 `country_medal_regression_report.md`, `model_explainability.md`,
-`wandb_final_audit.md`.
+`wandb_final_audit.md`. The full academic project report is published as
+[PDF](reports/academic_final_report.pdf) (editable
+[DOCX](reports/academic_final_report.docx), Markdown
+[source](reports/academic_final_report.md)).
 
 **Honest limitations:** models are trained and evaluated on a single Olympic
 edition; probabilities are not calibrated; country-level regression explains
@@ -144,8 +149,9 @@ Experiments, sweeps and model artifacts are logged to the W&B project
 <https://forge.coreweave.com/wandb/belghaitmohamed1-ooooooooooozyy/paris-2024-olympics-ml>
 
 A shareable lifecycle report — dataset versioning, experiment tracking,
-the Random Forest sweep, the model registry, and inference telemetry —
-is published as a W&B Report:
+the Random Forest sweep, the model registry, and inference-logging
+monitoring (opt-in demo; disabled in production) — is published as a
+W&B Report:
 <https://forge.coreweave.com/wandb/belghaitmohamed1-ooooooooooozyy/paris-2024-olympics-ml/reports/Paris-2024-Olympics-%E2%80%94-MLOps-Lifecycle-&-Monitoring--VmlldzoxODQ5NjI1Nw==>
 
 The W&B project itself is currently private; the report link above is the
@@ -163,9 +169,15 @@ Jupyter (nbformat/nbconvert) · W&B · country_converter · lxml
 
 ## Deployment
 
-**Pending.** A Hugging Face Spaces deployment is planned; see
-`reports/task_13_1_repository_readiness_audit.md` for the readiness audit
-and recommended Space configuration. The app is not yet publicly deployed.
+**Live on Render (Free plan):**
+<https://paris-2024-olympics-ml-2.onrender.com/>
+
+- Service: `paris-2024-olympics-ml-2` (Render, Frankfurt, Free instance)
+- Branch: `main` · build `pip install -r requirements.txt` · start `python app.py`
+- Required env var: `MODEL_A_VARIANT=compact` (selects the memory-efficient
+  100-tree Model A; without it the app falls back to the original 200-tree
+  model, which exceeds the Free instance's 512 MB RAM limit)
+- A Hugging Face Spaces deployment remains a possible future alternative.
 
 ## Licensing & attribution
 
