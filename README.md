@@ -95,8 +95,10 @@ From the project root:
 
 Opens at http://127.0.0.1:7860 (local only). Five tabs:
 
-- **Overview & KPIs** — medal KPIs, donut, top-10 standings; global filters
-  (country/NOC, sport, medal type) apply throughout.
+- **Overview & KPIs** — medal KPIs, donut, top-10 standings. Global filters
+  (country/NOC, sport, medal type) are shared across the filter-aware
+  dashboard views; Athlete Clustering and Country Medal Regression use
+  fixed experiment populations and are not affected by these filters.
 - **Global & Continental** — world choropleth, continent→country→sport
   treemap, continent medal bars (NOC→continent reference + ISO3 polygons).
 - **Athlete Profiles** — case-insensitive name search over the filtered
