@@ -5,6 +5,7 @@ trains or modifies them. Feature engineering replicates notebooks/02 + /05:
 flags are derived from raw inputs exactly as in ml_dataset.parquet.
 """
 import json
+import os
 from pathlib import Path
 
 import joblib
@@ -36,6 +37,26 @@ MODELS = {
     },
 }
 
+# Model A artifact selection (Task 13.16.2). The 200-tree original remains
+# the default and rollback artifact; the compact 100-tree variant is opt-in
+# via the MODEL_A_VARIANT environment variable ("compact"/"100"/"rf100").
+MODEL_A_FILE_ORIGINAL = "random_forest_known_country.joblib"
+MODEL_A_FILE_COMPACT = "random_forest_known_country_100_trees.joblib"
+
+
+def _model_a_file():
+    v = os.environ.get("MODEL_A_VARIANT", "").strip().lower()
+    if v in ("compact", "100", "rf100"):
+        return MODEL_A_FILE_COMPACT
+    return MODEL_A_FILE_ORIGINAL
+
+
+def _artifact_file(key):
+    if key == "a":
+        return _model_a_file()
+    return MODELS[key]["file"]
+
+
 _cache = {}
 _meta = None
 
@@ -48,10 +69,15 @@ def metadata():
 
 
 def load_model(key):
-    """Lazy-load a pipeline; cached for the process lifetime."""
-    if key not in _cache:
-        _cache[key] = joblib.load(MODELS_DIR / MODELS[key]["file"])
-    return _cache[key]
+    """Lazy-load a pipeline; cached for the process lifetime.
+
+    Cache is keyed by resolved artifact filename, so switching MODEL_A_VARIANT
+    at runtime can never return the wrong model — both variants may coexist.
+    """
+    fname = _artifact_file(key)
+    if fname not in _cache:
+        _cache[fname] = joblib.load(MODELS_DIR / fname)
+    return _cache[fname]
 
 
 def category_options():

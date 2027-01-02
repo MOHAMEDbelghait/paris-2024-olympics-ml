@@ -581,6 +581,97 @@ def main():
     g_f = data.continent_awards([], [], ["Gold"])
     assert set(g_f["medal_type"].unique()) == {"Gold Medal"}
 
+    # ---------------- Task 13.16.5: interactive country regression ----------
+
+    from . import regmodel
+    from .dashboard import _reg_predict
+    import numpy as np
+
+    # 58. Both artifacts load; all 206 NOCs offered
+    opts = regmodel.country_options()
+    assert len(opts) == 206
+    nocs = [v for _, v in opts]
+    assert "USA" in nocs and "FRA" in nocs and "AFG" in nocs
+    for var in ("plain", "log1p"):
+        regmodel.load_model(var)  # must not raise
+    assert set(regmodel._cache) == {
+        "country_regressor_plain.joblib", "country_regressor_log1p.joblib"}
+
+    # 59. Real inference: finite predictions, correct actuals, partition labels
+    r_usa = regmodel.predict("USA", "plain")
+    assert np.isfinite(r_usa["raw_estimate"])
+    assert r_usa["actual_total"] == 126 and r_usa["partition"] == "training"
+    r_fra = regmodel.predict("FRA", "plain")
+    assert r_fra["actual_total"] == 64 and r_fra["partition"] == "held-out test"
+    r_usa_l = regmodel.predict("USA", "log1p")
+    assert np.isfinite(r_usa_l["raw_estimate"])
+    # zero-medal NOC
+    r_afg = regmodel.predict("AFG", "plain")
+    assert r_afg["actual_total"] == 0 and r_afg["estimate"] >= 0
+
+    # 60. Feature order + aggregation match notebook 08 definitions
+    assert list(r_usa["features"].keys()) == regmodel.FEATURE_COLS
+    f = r_usa["features"]
+    assert f["n_athletes"] == 619.0 and f["n_female"] == 328.0
+    assert abs(f["pct_female"] - 328 / 619) < 1e-9
+    assert f["n_events"] > f["n_disciplines"] > 0
+
+    # 61. Dashboard callback returns HTML card + feature table; bad NOC safe
+    html, fdf = _reg_predict("USA", "plain")
+    assert "Estimated Paris 2024 medal total" in html
+    assert "126" in html and "training" in html
+    assert list(fdf["feature"]) == regmodel.FEATURE_COLS
+    html_bad, fdf_bad = _reg_predict("XXX", "plain")
+    assert "Unknown NOC" in html_bad and len(fdf_bad) == 0
+
+    # 61a-bis. Task 13.16.11: insufficient-data validation still surfaces
+    real_idx = regmodel._build_country_index()
+    saved_index = regmodel._country_index
+    try:
+        bad = dict(real_idx)
+        e = dict(real_idx["USA"])
+        e["features"] = dict(e["features"])
+        e["features"]["n_athletes"] = float("nan")
+        bad["NANX"] = e
+        regmodel._country_index = bad
+        html_nan, fdf_nan = _reg_predict("NANX", "plain")
+        assert "Insufficient delegation data" in html_nan
+        assert len(fdf_nan) == 0
+    finally:
+        regmodel._country_index = saved_index
+    html_log, _ = _reg_predict("FRA", "log1p")
+    assert "log1p" in html_log and "held-out test" in html_log
+
+    # 61b. Task 13.16.10: inference failures must not leak internals
+    real_load = regmodel.load_model
+    try:
+        regmodel._cache.clear()
+        for exc in (RuntimeError(
+                r"load failed: C:\Users\Mohamed\secret\model.joblib"),
+                ValueError(
+                r"bad input: C:\Users\Mohamed\secret\model.joblib")):
+            def boom2(variant="plain", _e=exc):
+                raise _e
+            regmodel.load_model = boom2
+            html_err, fdf_err = _reg_predict("USA", "plain")
+            assert "Unable to produce an estimate right now" in html_err
+            assert "Please try again later" in html_err
+            assert "C:\\Users" not in html_err and "secret" not in html_err
+            assert type(exc).__name__ not in html_err
+            assert "Traceback" not in html_err
+            assert len(fdf_err) == 0
+    finally:
+        regmodel.load_model = real_load
+        regmodel._cache.clear()
+
+    # 62. Classification + clustering/regression artifacts unaffected
+    from . import models as cls_models
+    rf_, err = cls_models.build_features(
+        25, 175, "Male", "FRA", "Judo", "Athlete", 3)
+    assert err is None
+    assert cls_models.predict("b", rf_)
+    assert exp.missing_report() == []  # every expected artifact present
+
     print("All smoke tests passed.")
 
 

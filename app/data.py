@@ -155,23 +155,38 @@ def events_mask(sports):
 
 # ------------------------------------------------------- geographic layer
 
+_geo = None
+_medals_geo = None
+_venue_coords = None
+
+
 def geo_map():
-    """NOC code -> continent + ISO3 polygon code (external reference files)."""
-    cont = pd.read_csv(PROCESSED.parent / "external" / "noc_continent.csv",
-                       dtype=str).set_index("noc_code")
-    iso = pd.read_csv(PROCESSED.parent / "external" / "noc_iso3.csv",
-                      dtype=str).set_index("noc")
-    geo = cont.join(iso[["iso3"]], how="left")
-    keep = ["noc_code", "continent_code", "continent_name", "participation", "iso3"]
-    return geo.reset_index()[keep]  # 'noc_code' = NOC code (medals.country_code)
+    """NOC code -> continent + ISO3 polygon code (external reference files).
+
+    Cached: the source CSVs are static, and this was previously re-read and
+    re-joined on every dashboard render.
+    """
+    global _geo
+    if _geo is None:
+        cont = pd.read_csv(PROCESSED.parent / "external" / "noc_continent.csv",
+                           dtype=str).set_index("noc_code")
+        iso = pd.read_csv(PROCESSED.parent / "external" / "noc_iso3.csv",
+                          dtype=str).set_index("noc")
+        geo = cont.join(iso[["iso3"]], how="left")
+        keep = ["noc_code", "continent_code", "continent_name", "participation", "iso3"]
+        _geo = geo.reset_index()[keep]  # 'noc_code' = NOC code (medals.country_code)
+    return _geo
 
 
 def medals_geo():
     """Award-level medals joined with continent + ISO3. iso3 may be NaN for
     non-geographic NOCs (AIN, EOR) — kept for continental analysis, excluded
-    from the country polygon map."""
-    return medals().merge(geo_map(), left_on="country_code",
-                          right_on="noc_code", how="left")
+    from the country polygon map. Cached: callers only filter/read, never mutate."""
+    global _medals_geo
+    if _medals_geo is None:
+        _medals_geo = medals().merge(geo_map(), left_on="country_code",
+                                     right_on="noc_code", how="left")
+    return _medals_geo
 
 
 def continent_awards(countries, sports, medal_types):
@@ -307,10 +322,14 @@ SCHEDULE_VENUE_ALIASES = {
 
 
 def venue_coordinates():
-    """Canonical venue -> (lat, lon, note) from data/external/venue_coordinates.csv."""
-    df = pd.read_csv(PROCESSED.parent / "external" / "venue_coordinates.csv",
-                     dtype={"venue": str, "note": str})
-    return {r.venue: (r.lat, r.lon, r.note) for r in df.itertuples()}
+    """Canonical venue -> (lat, lon, note) from data/external/venue_coordinates.csv.
+    Cached: static reference file previously re-read on every map render."""
+    global _venue_coords
+    if _venue_coords is None:
+        df = pd.read_csv(PROCESSED.parent / "external" / "venue_coordinates.csv",
+                         dtype={"venue": str, "note": str})
+        _venue_coords = {r.venue: (r.lat, r.lon, r.note) for r in df.itertuples()}
+    return _venue_coords
 
 
 def schedule_canonical_venue(name):
